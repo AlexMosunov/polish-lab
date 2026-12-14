@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Словарь · Polish Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">← Тренажёр</a><a href="cards.xlsx">Скачать Excel</a>
+      </nav>
+      <h1>Словарь</h1>
+      <select id="section" aria-label="Раздел">
+        <option value="*">Все разделы</option>
+      </select>
+      <div class="row">
+        <select id="type" aria-label="Тип">
+          <option value="">Все материалы</option>
+          <option>Слова</option>
+          <option>Фразы</option>
+          <option>Предложения</option>
+          <option>Письменный перевод</option>
+        </select>
+      </div>
+      <input type="search" id="search" placeholder="Поиск на PL, RU или EN" />
+      <p id="count" aria-live="polite"></p>
+      <div id="results"></div>
+    </main>
+    <script src="cards.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>

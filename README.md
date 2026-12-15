@@ -1,46 +1,65 @@
-# Polish Lab
+# Polish Lab 🇵🇱
 
-[English guide and mobile screenshots](docs/lesson.md) · [Словарь в браузере GitHub](docs/dictionary.csv) · [Excel](cards.xlsx)
+Practice everyday Polish at A2–B1 level. Learn a phrase on a flashcard, listen to it in Polish, then try using it in a sentence. Lessons cover situations like giving directions, describing a forecast and talking to a doctor.
 
-Открой index.html в браузере или запусти в этой папке
-`python -m http.server 5173` и перейди на http://localhost:5173.
+**[Open Polish Lab](https://alexmosunov.github.io/polish-lab/)** · [Browse the dictionary](docs/dictionary.csv) · [See the mobile walkthrough](docs/lesson.md)
 
-## Как добавить раздел
+## Choose a lesson
 
-1. Открой cards.xlsx. Каждая строка — одна карточка.
-2. В первом столбце напиши название раздела. Пустая ячейка означает «Основной».
-   Во втором столбце укажи польский текст, в третьем — перевод.
-3. Пришли обновлённый файл в чат или пересобери словарь самостоятельно.
-   Для этого один раз установи библиотеку командой `python -m pip install openpyxl`,
-   затем после каждого изменения запускай `python build_cards.py`.
-   Скрипт обновляет cards.js и docs/dictionary.csv по обоим листам. Сохраняй старые строки.
-4. Для обновления опубликованного словаря отправь изменённые cards.xlsx, cards.js и docs/dictionary.csv в репозиторий.
+| Lesson | Flashcards | Writing tasks |
+| --- | ---: | ---: |
+| [Core vocabulary](https://alexmosunov.github.io/polish-lab/?main) | 482 | — |
+| [Everyday Polish](https://alexmosunov.github.io/polish-lab/?lesson=1) | 78 | [20](https://alexmosunov.github.io/polish-lab/?lesson=1&practice) |
+| [Directions, weather and health](https://alexmosunov.github.io/polish-lab/?lesson=2026-12-15) | 67 | [26](https://alexmosunov.github.io/polish-lab/?lesson=2026-12-15&practice) |
+| **Total** | **627** | **46** |
 
-## Где что лежит
+The trainer opens in Ukrainian. Select **PL** for Polish controls. Flashcards include English and Russian translations. Writing tasks ask you to translate from Russian into Polish.
 
-- index.html — элементы страницы и порядок подключения файлов.
-- styles.css — цвета, размеры и расположение элементов.
-- language.js — русский и польский тексты интерфейса.
-- app.js — выбор карточек, серии, проверка ответов и озвучка.
-- progress.js — хранение результатов, импорт и экспорт JSON.
-- cards.js — автоматически созданный словарь. Правки вноси в Excel.
+## Try a round
 
-## Как считается прогресс
+1. **Recall.** Choose a lesson and try to remember the translation before tapping the card. Use the speaker button to hear the Polish text if your device has a Polish voice.
+2. **Review.** Mark the card as known or choose to repeat it. Three successful reviews in a row count as mastery. Review intervals grow from 1 to 3, 7, 14 and 30 days.
+3. **Write.** Keep the full lesson deck selected to move into writing practice after the last card. You can also jump straight to a writing task from the table above.
+4. **Compare.** Reveal the sample answer alongside your draft. More than one translation can work, so these tasks have no automatic score. Drafts last until you leave or reload the page.
 
-«Знаю» и «Повторити» добавляют по одному ответу. Серия содержит 20 ответов.
-Верхние счётчики общие для всех разделов. Под фильтрами видна позиция в выбранной колоде.
-Новый день начинается по местному времени устройства.
+Every 20 ratings complete a round. For example, after 32 ratings, the daily counter shows **32** and the bar shows **12 of 20** in round two. Skipping cards and writing sentences leave the count unchanged. A new day starts at local midnight.
 
-Браузер хранит прогресс отдельно для каждого адреса сайта. Для переноса используй экспорт
-и импорт JSON. Карточка определяется парой текстов. При смене раздела её история сохраняется,
-при изменении перевода начинается заново. Полностью одинаковые пары имеют общую историю.
+## Keep your progress
 
-## Урок «На щодень»
+Progress stays in your browser on the device you use. Export a JSON backup before clearing browser data or switching devices. Importing a backup replaces the current progress.
 
-Выбери раздел и фильтр «Усі картки». После последней карточки откроется
-письменная практика из второго листа «Практика» (Раздел, Польский, Русский).
-Название раздела на обоих листах должно совпадать. Ответы для самопроверки
-не оцениваются. Черновики хранятся до перезагрузки страницы.
-practice.js отвечает за упражнения. library.html и library.js показывают словарь.
-Разбиение карточек в словаре на слова, фразы и предложения приблизительное,
-по пробелам и конечной пунктуации.
+The Polish text and its translation together identify a card. Moving it between lessons preserves its history. Editing either text starts a new history, and identical pairs share progress.
+
+## Run locally
+
+Open `index.html` directly or run the following command from the project folder and visit [localhost:5173](http://localhost:5173).
+
+```sh
+python -m http.server 5173
+```
+
+GitHub Pages serves the HTML, CSS and JavaScript directly. The trainer needs no account, database or build step.
+
+## Update the lessons
+
+1. Edit [cards.xlsx](cards.xlsx). On the first sheet, enter the section, Polish text and translation. Leave the section blank for core vocabulary.
+2. On the second sheet, enter the same section name, a Polish sample answer and a Russian prompt. Keep the existing sheet names and headers.
+3. For a new lesson, add a unique link key, the exact workbook section name and both display names in [lessons.js](lessons.js).
+4. Install the Excel reader once, then run the generator after each workbook edit.
+
+```sh
+python -m pip install openpyxl
+python build_cards.py
+```
+
+Commit the workbook with the generated `cards.js` and `docs/dictionary.csv`. Include any lesson configuration changes and refresh the counts above.
+
+## Find your way around the code
+
+| Files | Purpose |
+| --- | --- |
+| [index.html](index.html) and [styles.css](styles.css) | Page layout and mobile styling |
+| [app.js](app.js) and [practice.js](practice.js) | Flashcards, pronunciation and writing practice |
+| [progress.js](progress.js) | Local storage and JSON backups |
+| [language.js](language.js) and [lessons.js](lessons.js) | Interface labels and lesson links |
+| [library.html](library.html) and [library.js](library.js) | Dictionary search and filters. Word, phrase and sentence labels use spaces and punctuation as clues. |

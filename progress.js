@@ -4,7 +4,7 @@ try {
   const x = JSON.parse(localStorage.getItem(key));
   if (x && x.cards && x.days) state = x;
 } catch {}
-const day = () => new Date().toLocaleDateString("sv-SE"); // Ключ совпадает со старой версией. Перенос в другой раздел сохраняет результаты.
+const day = () => new Date().toLocaleDateString("sv-SE"); // Keep the original key so moving a card between sections preserves progress.
 const id = (i) => JSON.stringify([cards[i].polish, cards[i].translation]);
 const rec = (i) => state.cards[id(i)] || { streak: 0, due: 0, hard: false };
 const save = () => {

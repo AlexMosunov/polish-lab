@@ -21,9 +21,14 @@
       <h1>Polish Lab 🇵🇱</h1>
       <small id="subtitle"></small>
       <nav>
-        <a href="library.html" id="library">Словник</a
-        ><a href="?lesson=1" id="lessonLink">На щодень →</a>
+        <a href="library.html" id="library">Словник</a>
+        <a href="?main" id="mainLink"></a>
       </nav>
+      <strong id="lessonTitle"></strong>
+      <div class="lessonLinks">
+        <a href="?lesson=1" id="lessonLink"></a>
+        <a href="?lesson=1&amp;practice" id="sentenceLink"></a>
+      </div>
       <div class="stats">
         <div><small id="todayLabel">Сьогодні</small><b id="today"></b></div>
         <div><small id="masterLabel">Засвоєно*</small><b id="master"></b></div>
@@ -46,6 +51,8 @@
           <option value="due">На сьогодні</option>
           <option value="all">Усі картки</option>
           <option value="hard">Складні</option>
+          <option value="words">Слова</option>
+          <option value="phrases">Фрази</option>
           <option value="sent">Речення</option>
         </select>
       </div>

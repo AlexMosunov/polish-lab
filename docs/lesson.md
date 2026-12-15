@@ -5,7 +5,7 @@ The trainer now defaults to Ukrainian (UA). You can switch to Polish (PL). The d
 
 ## How to try the lesson
 
-1. Tap **На щодень**. Keep **Усі картки** (All cards) selected. Tap a card to reveal its translation. Choose **Знаю** (I know it), **Повторити** (Review again) or the right arrow to skip it.
+1. Tap **Слова й фрази** under **На щодень**. Keep **Усі картки** (All cards) selected. Tap a card to reveal its translation. Choose **Знаю** (I know it), **Повторити** (Review again) or the right arrow to skip it.
 2. Rate card 78 or tap the right arrow on that card. The first Russian sentence opens automatically. To skip the cards, tap **Одразу до перекладу**.
 3. Type your own Polish translation. Tap **Показати відповідь** (Show answer). Your text stays on screen as you compare it with the example. Both versions in the screenshots below express the same idea. The app gives no score.
 4. Tap **Polski** to hear the example if your device has a Polish voice. Tap **Далі** (Next) to continue. You can go back to earlier drafts until you leave or reload the page.

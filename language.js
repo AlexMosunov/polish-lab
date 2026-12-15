@@ -20,6 +20,8 @@ const messages = {
   due: ["На сьогодні", "Na dziś"],
   all: ["Усі картки", "Wszystkie fiszki"],
   hard: ["Складні", "Trudne"],
+  words: ["Слова", "Słowa"],
+  phrases: ["Фрази", "Zwroty"],
   sent: ["Речення", "Zdania"],
   modeLabel: ["Режим", "Tryb"],
   filterLabel: ["Колода", "Zestaw"],
@@ -84,7 +86,7 @@ function setLanguage(next) {
     "foot",
   ])
     $(k).textContent = t(k);
-  for (const k of ["mix", "write", "due", "all", "hard", "sent"])
+  for (const k of ["mix", "write", "due", "all", "hard", "words", "phrases", "sent"])
     document.querySelector(
       '#mode option[value="' + k + '"], #filter option[value="' + k + '"]',
     ).textContent = t(k);

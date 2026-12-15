@@ -214,3 +214,20 @@ article p {
     flex-basis: 100%;
   }
 }
+.lessonLinks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.lessonLinks a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: #203438;
+  border: 1px solid #45655e;
+  text-decoration: none;
+  font-size: 15px;
+}

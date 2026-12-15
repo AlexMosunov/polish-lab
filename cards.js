@@ -1,4 +1,4 @@
-// Создано из cards.xlsx с помощью build_cards.py
+// Generated from cards.xlsx by build_cards.py
 const cards = [
   {
     "section": "",

@@ -1,4 +1,4 @@
-// Отдельный этап без оценок и изменений интервалов повторения.
+// Writing practice does not affect scores or review intervals.
 let practiceIndex = -1;
 const drafts = new Map();
 const tasks = () =>
@@ -25,7 +25,10 @@ function renderPractice() {
   const active = practiceIndex >= 0;
   const item = list[practiceIndex];
   $("library").textContent = label("Увесь словник", "Cały słownik");
-  $("lessonLink").textContent = label("На щодень →", "Na co dzień →");
+  $("mainLink").textContent = label("Основний", "Podstawowy") + " · " + mainCount;
+  $("lessonTitle").textContent = label("На щодень", "Na co dzień");
+  $("lessonLink").textContent = label("Слова й фрази", "Słowa i zwroty") + " · " + dailyCards.length;
+  $("sentenceLink").textContent = label("Переклад речень", "Tłumaczenie zdań") + " · " + dailyExercises.length;
   $("practiceLink").hidden = active || !list.length;
   $("practiceLink").textContent =
     label("Одразу до перекладу", "Przejdź do tłumaczenia") + " · " + list.length;

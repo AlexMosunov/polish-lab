@@ -1,4 +1,4 @@
-"""Обновление словаря из Excel. Запускать после редактирования cards.xlsx."""
+"""Rebuild the dictionary after editing cards.xlsx."""
 import csv
 import json
 from pathlib import Path
@@ -22,7 +22,7 @@ for number, row in enumerate(rows, 2):
 if not cards:
     raise ValueError("Нет карточек")
 
-# Второй лист содержит задания для самопроверки после раздела.
+# The second sheet holds self-review exercises for each section.
 exercises = []
 if "Практика" in book.sheetnames:
     for section, polish, russian in book["Практика"].iter_rows(min_row=2, max_col=3, values_only=True):
@@ -35,12 +35,12 @@ if "Практика" in book.sheetnames:
 content = json.dumps(cards, ensure_ascii=False, indent=2)
 content += ";\nconst exercises = " + json.dumps(exercises, ensure_ascii=False, indent=2)
 (folder / "cards.js").write_text(
-    "// Создано из cards.xlsx с помощью build_cards.py\nconst cards = " + content + ";\n",
+    "// Generated from cards.xlsx by build_cards.py\nconst cards = " + content + ";\n",
     encoding="utf-8",
 )
 print(f"Карточек — {len(cards)}")
 
-# GitHub показывает CSV как таблицу, которую можно читать без Excel.
+# GitHub renders CSV files as tables without Excel.
 preview = folder / "docs"
 preview.mkdir(exist_ok=True)
 with (preview / "dictionary.csv").open("w", encoding="utf-8", newline="") as output:

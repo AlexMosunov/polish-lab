@@ -1,61 +1,61 @@
 const $ = (id) => document.getElementById(id);
 const messages = {
-  sections: ["Все разделы", "Wszystkie działy"],
-  base: ["Основной", "Podstawowy"],
-  series: ["Серия", "Seria"],
-  goal: ["Цель дня достигнута ✓", "Cel osiągnięty ✓"],
+  sections: ["Усі розділи", "Wszystkie działy"],
+  base: ["Основний", "Podstawowy"],
+  series: ["Серія", "Seria"],
+  goal: ["Денну мету досягнуто ✓", "Cel osiągnięty ✓"],
   tagline: [
     "PERSONAL LANGUAGE STUDIO · A2–B1",
     "OSOBISTE STUDIO JĘZYKOWE · A2–B1",
   ],
   subtitle: [
-    `Карточек — ${cards.length} · Active recall`,
+    `Карток — ${cards.length} · Active recall`,
     `Liczba fiszek — ${cards.length} · Aktywne przypominanie`,
   ],
-  todayLabel: ["Сегодня", "Dzisiaj"],
-  masterLabel: ["Освоено*", "Opanowane*"],
-  dueLabel: ["К повторению", "Do powtórki"],
-  mix: ["Смешанный", "Mieszany"],
-  write: ["Письменный перевод", "Tłumaczenie pisemne"],
-  due: ["На сегодня", "Na dziś"],
-  all: ["Все карточки", "Wszystkie fiszki"],
-  hard: ["Сложные", "Trudne"],
-  sent: ["Предложения", "Zdania"],
+  todayLabel: ["Сьогодні", "Dzisiaj"],
+  masterLabel: ["Засвоєно*", "Opanowane*"],
+  dueLabel: ["До повторення", "Do powtórki"],
+  mix: ["Змішаний", "Mieszany"],
+  write: ["Письмовий переклад", "Tłumaczenie pisemne"],
+  due: ["На сьогодні", "Na dziś"],
+  all: ["Усі картки", "Wszystkie fiszki"],
+  hard: ["Складні", "Trudne"],
+  sent: ["Речення", "Zdania"],
   modeLabel: ["Режим", "Tryb"],
   filterLabel: ["Колода", "Zestaw"],
-  placeholder: ["Напиши по-польски", "Napisz po polsku"],
-  check: ["Проверить", "Sprawdź"],
-  bad: ["Повторить", "Powtórz"],
+  placeholder: ["Напиши польською", "Napisz po polsku"],
+  check: ["Перевірити", "Sprawdź"],
+  bad: ["Повторити", "Powtórz"],
   good: ["Знаю ✓", "Umiem ✓"],
-  shuffle: ["Перемешать", "Wymieszaj"],
-  export: ["Экспорт прогресса", "Eksport postępów"],
-  import: ["Импорт", "Import"],
+  shuffle: ["Перемішати", "Wymieszaj"],
+  export: ["Експорт прогресу", "Eksport postępów"],
+  import: ["Імпорт", "Import"],
   foot: [
-    "* Освоено: 3 успешных повторения подряд. Прогресс хранится в браузере, экспортируй резервную копию. Озвучка зависит от голосов устройства. Интервалы: 1, 3, 7, 14, 30 дней.",
+    "* Засвоєно після трьох успішних повторень поспіль. Прогрес зберігається в браузері. Експортуй резервну копію. Озвучення залежить від голосів на пристрої. Інтервали повторення — 1, 3, 7, 14 і 30 днів.",
     "* Opanowane: 3 poprawne powtórki z rzędu. Postępy są zapisywane w przeglądarce. Wyeksportuj kopię zapasową. Wymowa zależy od głosów dostępnych na urządzeniu. Odstępy: 1, 3, 7, 14 i 30 dni.",
   ],
   storage: [
-    "Хранилище недоступно, экспортируй прогресс.",
+    "Сховище недоступне. Експортуй прогрес.",
     "Pamięć lokalna jest niedostępna. Wyeksportuj postępy.",
   ],
-  empty: ["Колода пройдена!", "Zestaw ukończony!"],
-  choose: ["Выбери другую колоду", "Wybierz inny zestaw"],
-  rate: ["Оцени ответ", "Oceń odpowiedź"],
-  reveal: ["Нажми для ответа", "Kliknij, aby zobaczyć odpowiedź"],
-  match: ["Совпадает ✓", "Poprawnie ✓"],
+  empty: ["Колоду пройдено!", "Zestaw ukończony!"],
+  choose: ["Вибери іншу колоду", "Wybierz inny zestaw"],
+  rate: ["Оціни відповідь", "Oceń odpowiedź"],
+  reveal: ["Натисни, щоб побачити відповідь", "Kliknij, aby zobaczyć odpowiedź"],
+  match: ["Збігається ✓", "Poprawnie ✓"],
   compare: [
-    "Сравни с эталоном. Другой правильный вариант тоже возможен.",
+    "Порівняй зі зразком. Можливі й інші правильні відповіді.",
     "Porównaj z odpowiedzią wzorcową. Inny poprawny wariant również jest możliwy.",
   ],
-  noSpeech: ["Озвучка недоступна", "Odtwarzanie wymowy jest niedostępne"],
-  replace: ["Заменить текущий прогресс?", "Zastąpić obecne postępy?"],
-  invalid: ["Неверный файл прогресса", "Nieprawidłowy plik postępów"],
-  prevLabel: ["Предыдущая карточка", "Poprzednia fiszka"],
-  nextLabel: ["Следующая карточка", "Następna fiszka"],
-  speakLabel: ["Произнести по-польски", "Odtwórz wymowę po polsku"],
-  progressLabel: ["Ответы в серии", "Odpowiedzi w serii"],
+  noSpeech: ["Озвучення недоступне", "Odtwarzanie wymowy jest niedostępne"],
+  replace: ["Замінити поточний прогрес?", "Zastąpić obecne postępy?"],
+  invalid: ["Неправильний файл прогресу", "Nieprawidłowy plik postępów"],
+  prevLabel: ["Попередня картка", "Poprzednia fiszka"],
+  nextLabel: ["Наступна картка", "Następna fiszka"],
+  speakLabel: ["Озвучити польською", "Odtwórz wymowę po polsku"],
+  progressLabel: ["Відповіді в серії", "Odpowiedzi w serii"],
 };
-let locale = "ru";
+let locale = "uk";
 try {
   if (localStorage.getItem("polish-lab-language") === "pl") locale = "pl";
 } catch {}
@@ -94,10 +94,17 @@ function setLanguage(next) {
   $("typed").setAttribute("aria-label", t("placeholder"));
   for (const k of ["prev", "next", "speak", "progress"])
     $(k).setAttribute("aria-label", t(k + "Label"));
-  for (const l of ["ru", "pl"])
+  for (const l of ["uk", "pl"])
     $("lang-" + l).setAttribute("aria-pressed", String(locale === l));
   $("section").setAttribute("aria-label", t("sections"));
   $("section").options[1].textContent = t("base");
+  const translation = locale === "pl" ? "Tłumaczenie" : "Переклад";
+  $("mode").querySelector('[value="pl"]').textContent = "PL → " + translation;
+  $("mode").querySelector('[value="en"]').textContent = translation + " → PL";
+  sections.forEach((name, index) => {
+    if (name === "На каждый день")
+      $("section").options[index + 1].textContent = locale === "pl" ? "Na co dzień" : "На щодень";
+  });
   render();
   for (const k of ["storage", "match", "compare"])
     if (oldMessage === messages[k][old === "pl" ? 1 : 0])

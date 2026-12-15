@@ -1,13 +1,13 @@
 const $ = (id) => document.getElementById(id);
 const materials = [...cards, ...exercises].map((card) => ({
   ...card,
-  section: card.section || "Основной",
+  section: card.section === "На каждый день" ? "На щодень" : card.section || "Основний",
   type: card.russian
-    ? "Письменный перевод"
+    ? "Письмовий переклад"
     : /[.!?]$/.test(card.polish)
-      ? "Предложения"
+      ? "Речення"
       : /\s/.test(card.polish)
-        ? "Фразы"
+        ? "Фрази"
         : "Слова",
 }));
 for (const section of new Set(materials.map((item) => item.section))) {
@@ -27,7 +27,7 @@ function update() {
         .includes(query),
   );
   $("count").textContent =
-    "Найдено " + found.length + " из " + materials.length;
+    "Знайдено " + found.length + " з " + materials.length;
   $("results").replaceChildren(
     ...found.map((item) => {
       const row = document.createElement("article");

@@ -3,7 +3,7 @@ let practiceIndex = -1;
 const drafts = new Map();
 const tasks = () =>
   exercises.filter((item) => item.section === sections[$("section").value]);
-const label = (ru, pl) => (locale === "pl" ? pl : ru);
+const label = (uk, pl) => (locale === "pl" ? pl : uk);
 
 function finishWords(indices) {
   if (
@@ -24,45 +24,45 @@ function renderPractice() {
   const list = tasks();
   const active = practiceIndex >= 0;
   const item = list[practiceIndex];
-  $("library").textContent = label("Весь словарь", "Cały słownik");
-  $("lessonLink").textContent = label("На каждый день →", "Na co dzień →");
+  $("library").textContent = label("Увесь словник", "Cały słownik");
+  $("lessonLink").textContent = label("На щодень →", "Na co dzień →");
   $("practiceLink").hidden = active || !list.length;
   $("practiceLink").textContent =
-    label("Сразу к переводу", "Przejdź do tłumaczenia") + " · " + list.length;
+    label("Одразу до перекладу", "Przejdź do tłumaczenia") + " · " + list.length;
   $("trainer").hidden = active;
   $("mode").parentElement.hidden = active;
   $("practice").hidden = !active;
   if (!active) return;
   $("step").textContent = item
-    ? label("Перевод", "Tłumaczenie") +
+    ? label("Переклад", "Tłumaczenie") +
       " · " +
       (practiceIndex + 1) +
       " / " +
       list.length
-    : label("Раздел пройден ✓", "Dział ukończony ✓");
+    : label("Розділ пройдено ✓", "Dział ukończony ✓");
   $("prompt").textContent =
     item?.russian ??
-    label("Все предложения пройдены.", "To już wszystkie zdania.");
+    label("Усі речення пройдено.", "To już wszystkie zdania.");
   $("draft").hidden =
     $("reveal").hidden =
     $("advance").hidden =
     $("listen").hidden =
       !item;
   $("draft").placeholder = label(
-    "Напиши перевод на польском",
+    "Напиши переклад польською",
     "Napisz tłumaczenie po polsku",
   );
   $("draft").value = drafts.get(item) ?? "";
   $("model").hidden = true;
   $("model").textContent = item?.polish ?? "";
   $("listen").disabled = true;
-  $("reveal").textContent = label("Показать ответ", "Pokaż odpowiedź");
+  $("reveal").textContent = label("Показати відповідь", "Pokaż odpowiedź");
   $("advance").textContent =
     practiceIndex === list.length - 1
-      ? label("Завершить", "Zakończ")
-      : label("Далее →", "Dalej →");
+      ? label("Завершити", "Zakończ")
+      : label("Далі →", "Dalej →");
   $("advance").disabled = true;
-  $("return").textContent = label("К карточкам", "Do fiszek");
+  $("return").textContent = label("До карток", "Do fiszek");
 }
 $("practiceLink").onclick = startPractice;
 $("draft").oninput = () => drafts.set(tasks()[practiceIndex], $("draft").value);

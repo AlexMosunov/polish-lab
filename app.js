@@ -65,7 +65,7 @@ function render() {
     return;
   }
   const card = cards[indices[position]];
-  $("side").textContent = reverse ? "EN / RU" : "POLSKI";
+  $("side").textContent = reverse ? label("ПЕРЕКЛАД", "TŁUMACZENIE") : "POLSKI";
   $("word").textContent = reverse ? card.translation : card.polish;
   $("answer").textContent = reverse ? card.polish : card.translation;
   $("answer").hidden = !flipped;
@@ -167,7 +167,7 @@ function pronounce(text) {
 }
 showCard();
 setLanguage(locale);
-$("lang-ru").onclick = () => setLanguage("ru");
+$("lang-uk").onclick = () => setLanguage("uk");
 $("lang-pl").onclick = () => setLanguage("pl");
 
 if (new URLSearchParams(location.search).has("lesson")) {

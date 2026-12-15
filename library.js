@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const materials = [...cards, ...exercises].map((card) => ({
   ...card,
-  section: card.section === "На каждый день" ? "На щодень" : card.section || "Основний",
+  section: sectionLabel(card.section, "uk") || "Основний",
   type: card.russian
     ? "Письмовий переклад"
     : /[.!?]$/.test(card.polish)
@@ -14,7 +14,10 @@ for (const section of new Set(materials.map((item) => item.section))) {
   const count = materials.filter((item) => item.section === section).length;
   $("section").add(new Option(section + " · " + count, section));
 }
-if (location.search.includes("lesson")) $("section").selectedIndex = 2;
+const requested = lessons.find(
+  (lesson) => lesson.key === new URLSearchParams(location.search).get("lesson"),
+);
+if (requested) $("section").value = requested.uk;
 function update() {
   const query = $("search").value.trim().toLowerCase();
   const found = materials.filter(

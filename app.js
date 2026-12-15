@@ -1,4 +1,4 @@
-// Пустая ячейка в Excel означает основной раздел.
+// An empty section cell denotes the main deck.
 const sections = [
   "",
   ...new Set(cards.map((card) => card.section).filter(Boolean)),
@@ -6,6 +6,7 @@ const sections = [
 sections.forEach((name, index) =>
   $("section").add(new Option(name, String(index))),
 );
+const mainCount = cards.filter((card) => !card.section).length;
 let order = cards.map((_, i) => i),
   position = 0,
   reverse = false,
@@ -16,19 +17,23 @@ function filteredIndices() {
   return order.filter((i) => {
     if (selected !== "" && cards[i].section !== sections[selected])
       return false;
+    const text = cards[i].polish;
+    const type = /[.!?]$/.test(text)
+      ? "sent"
+      : /\s/.test(text)
+        ? "phrases"
+        : "words";
     const record = rec(i);
     return (
       filter === "all" ||
       (filter === "due" && record.due <= Date.now()) ||
       (filter === "hard" && record.hard) ||
-      (filter === "sent" &&
-        /[.!?]$/.test(cards[i].polish) &&
-        cards[i].polish.split(" ").length > 2)
+      filter === type
     );
   });
 }
 
-// Последний ответ серии оставляет полосу заполненной до следующей оценки.
+// Keep a completed round visible until the next rating.
 function refreshProgress() {
   const count = state.days[day()] || 0;
   const size = $("progress").max;
@@ -170,7 +175,15 @@ setLanguage(locale);
 $("lang-uk").onclick = () => setLanguage("uk");
 $("lang-pl").onclick = () => setLanguage("pl");
 
-if (new URLSearchParams(location.search).has("lesson")) {
-  $("section").value = "1";
+const query = new URLSearchParams(location.search);
+const requested = lessons.find((lesson) => lesson.key === query.get("lesson"));
+if (requested && sections.includes(requested.section)) {
+  $("section").value = String(sections.indexOf(requested.section));
   $("section").onchange();
+  if (query.has("practice") && tasks().length) startPractice();
+} else if (query.has("main")) {
+  $("section").value = "0";
+  $("section").onchange();
+  $("filter").value = "all";
+  showCard();
 }

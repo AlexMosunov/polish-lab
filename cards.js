@@ -1,4 +1,4 @@
-// Создано из cards.xlsx с помощью build_cards.py
+// Generated from cards.xlsx by build_cards.py
 const cards = [
   {
     "section": "",
@@ -2799,6 +2799,341 @@ const cards = [
     "section": "На каждый день",
     "polish": "Pójdziemy razem?",
     "translation": "Shall we go together? (Пойдём вместе?)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "skrzyżowanie",
+    "translation": "intersection (перекрёсток)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przejść przez ulicę",
+    "translation": "to cross the street (перейти через улицу)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "po prawej stronie będziesz mijać aptekę",
+    "translation": "you'll pass a pharmacy on your right (справа по пути увидишь аптеку)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "spacerujesz po nim",
+    "translation": "you walk around it (e.g. a park) (ты гуляешь по нему, например по парку)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "wskazać komuś drogę",
+    "translation": "to give someone directions (подсказать кому-то дорогу)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "iść prosto aż do świateł",
+    "translation": "to go straight to the traffic lights (идти прямо до светофора)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "skręcić w drugą ulicę w lewo",
+    "translation": "to take the second left (повернуть во вторую улицу налево)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "na wprost wejścia",
+    "translation": "directly opposite the entrance (прямо напротив входа)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przejście dla pieszych",
+    "translation": "pedestrian crossing (пешеходный переход)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przejście podziemne",
+    "translation": "pedestrian underpass (подземный переход)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "na rondzie zjechać drugim zjazdem",
+    "translation": "to take the second exit at the roundabout (на круговом движении выбрать второй съезд)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "ślepa uliczka",
+    "translation": "dead end (тупик)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "iść na skróty",
+    "translation": "to take a shortcut (идти коротким путём)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "nadłożyć drogi",
+    "translation": "to go the long way round (сделать крюк)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "wyznaczyć trasę",
+    "translation": "to plan a route (проложить маршрут)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "zawrócić",
+    "translation": "to turn back (развернуться)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "po drugiej stronie ulicy",
+    "translation": "across the street (на другой стороне улицы)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "prognoza pogody",
+    "translation": "weather forecast (прогноз погоды)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "zachmurzenie",
+    "translation": "cloud cover (облачность)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przejaśnienia",
+    "translation": "sunny intervals (прояснения)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przelotne opady deszczu",
+    "translation": "scattered showers (кратковременные дожди)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "mżawka",
+    "translation": "drizzle (морось)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "ulewa",
+    "translation": "downpour (ливень)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "porywisty wiatr",
+    "translation": "gusty wind (порывистый ветер)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "gołoledź",
+    "translation": "black ice (гололёд)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "odwilż",
+    "translation": "thaw (оттепель)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "zanosi się na burzę",
+    "translation": "a storm is brewing (похоже, будет гроза)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przemoknąć do suchej nitki",
+    "translation": "to get soaked to the skin (промокнуть до нитки)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "rozpogodzi się",
+    "translation": "it will clear up (распогодится)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "bałwan",
+    "translation": "snowman (plural: snowmen) (снеговик (мн. ч. bałwany))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "bałwan morski",
+    "translation": "whitecap (морская волна с пенным гребнем)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "umówić się na wizytę u laryngologa",
+    "translation": "to book an ENT appointment (записаться к отоларингологу)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "jestem przeziębiony",
+    "translation": "I have a cold (male speaker) (я простужен)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "katar",
+    "translation": "runny nose (насморк)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "mam zatkany nos",
+    "translation": "my nose is blocked (у меня заложен нос)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "wydzielina spływała mi z nosa po tylnej ścianie gardła",
+    "translation": "mucus was running down the back of my throat (слизь стекала из носа по задней стенке горла)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "coś spływało mi z nosa do gardła",
+    "translation": "something was draining from my nose into my throat (у меня что-то стекало из носа в горло)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "flegma",
+    "translation": "phlegm (мокрота)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "odkrztuszać żółtawą wydzielinę",
+    "translation": "to cough up yellowish mucus (откашливать желтоватую слизь)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "węzły chłonne",
+    "translation": "lymph nodes (лимфатические узлы)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "chrypka",
+    "translation": "hoarseness (осиплость)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "drapie mnie w gardle",
+    "translation": "my throat feels scratchy (у меня першит в горле)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "boli mnie przy przełykaniu",
+    "translation": "it hurts to swallow (мне больно глотать)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "mam zatkane ucho",
+    "translation": "my ear feels blocked (у меня заложило ухо)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "skierowanie na badanie",
+    "translation": "referral for a test (направление на обследование)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "zwolnienie lekarskie",
+    "translation": "sick leave certificate (больничный лист)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "brzuch",
+    "translation": "belly (живот)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "trzęsie się",
+    "translation": "he, she or it is shaking (трясётся, дрожит)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "straciłem mięśnie",
+    "translation": "I lost muscle (male speaker) (я потерял мышечную массу)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "tracę",
+    "translation": "I lose / I am losing (я теряю)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "mięśnie pleców",
+    "translation": "back muscles (мышцы спины)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "górne partie mięśni szyi",
+    "translation": "upper parts of the neck muscles (верхние отделы мышц шеи)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "zestaw ćwiczeń",
+    "translation": "a set of exercises (комплекс упражнений (ćwiczeń — родительный падеж мн. ч.))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "ćwiczenia aerobowe",
+    "translation": "aerobic exercises (аэробные упражнения)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "polatać",
+    "translation": "to fly around for a while (немного полетать)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "polatać na rowerze",
+    "translation": "to go for a spin on a bike (informal) (погонять на велосипеде (разговорное))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "przejechać się na rowerze",
+    "translation": "to go for a bike ride (прокатиться на велосипеде)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "sześć razy",
+    "translation": "six times (шесть раз)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "roztopiony ser",
+    "translation": "melted cheese (расплавленный сыр)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "kiedy mówimy o designie",
+    "translation": "when we talk about design (когда мы говорим о дизайне)"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Doktor przyjmuje od ósmej.",
+    "translation": "The doctor sees patients from eight. (Врач принимает с восьми. (Mianownik · kto? · doktor))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Nie ma dziś doktora.",
+    "translation": "The doctor is away today. (Врача сегодня нет. (Dopełniacz · kogo? · doktora))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Pokażę doktorowi wyniki.",
+    "translation": "I'll show the doctor my results. (Я покажу врачу результаты. (Celownik · komu? · doktorowi))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Widzę doktora.",
+    "translation": "I can see the doctor. (Я вижу врача. (Biernik · kogo? · doktora))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Rozmawiam z doktorem.",
+    "translation": "I am talking to the doctor. (Я разговариваю с врачом. (Narzędnik · z kim? · z doktorem))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Mówimy o doktorze.",
+    "translation": "We are talking about the doctor. (Мы говорим о враче. (Miejscownik · o kim? · o doktorze))"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Panie doktorze, mam pytanie.",
+    "translation": "Doctor, I have a question. (Доктор, у меня вопрос. (Wołacz · doktorze!))"
   }
 ];
 const exercises = [
@@ -2901,5 +3236,135 @@ const exercises = [
     "section": "На каждый день",
     "polish": "Nie lubię, kiedy ludzie oczekują ode mnie, że będę im poświęcać cały swój czas.",
     "russian": "Мне не нравится, когда люди ожидают, что я буду посвящать им всё своё время."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Jak dojść z dworca do przychodni, jeśli chcę przejść przez park?",
+    "russian": "Как мне дойти от вокзала до поликлиники, если я хочу пройти через парк?"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Otwórz Mapy Google i wyznacz trasę pieszą z hotelu do apteki.",
+    "russian": "Открой Google Maps и проложи пеший маршрут от гостиницы до аптеки."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Idź prosto aż do świateł, a potem przejdź przez ulicę po przejściu dla pieszych.",
+    "russian": "Иди прямо до светофора, затем перейди улицу по пешеходному переходу."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Na drugim skrzyżowaniu skręć w lewo. Po prawej stronie będziesz mijać piekarnię.",
+    "russian": "На втором перекрёстке поверни налево. Справа по пути увидишь пекарню."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Jeśli zobaczysz ogromnego bałwana, to znaczy, że minąłeś już właściwy zakręt.",
+    "russian": "Если увидишь огромного снеговика, значит, ты уже прошёл нужный поворот."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Nawigacja zaprowadziła nas w ślepą uliczkę i musieliśmy zawrócić.",
+    "russian": "Навигатор завёл нас в тупик, и нам пришлось развернуться."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Na rondzie proszę zjechać drugim zjazdem, a potem zaparkować na wprost wejścia.",
+    "russian": "На круговом движении выберите второй съезд, а затем припаркуйтесь напротив входа."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Chciałem iść na skróty przez park, a w końcu nadłożyłem drogi.",
+    "russian": "Я хотел срезать путь через парк, а в итоге сделал крюк."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Według prognozy po południu wystąpią przelotne opady deszczu i przejaśnienia.",
+    "russian": "По прогнозу после полудня ожидаются кратковременные дожди и прояснения."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Prognoza zapowiadała lekką mżawkę, a ja w pięć minut przemokłem do suchej nitki.",
+    "russian": "Прогноз обещал лёгкую морось, а я промок до нитки за пять минут."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Zanosi się na burzę. Może przeczekamy ją w piekarni?",
+    "russian": "Похоже, будет гроза. Может, переждём её в пекарне?"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Jeśli jutro się rozpogodzi, pojedziemy na wycieczkę rowerową.",
+    "russian": "Если завтра распогодится, поедем кататься на велосипедах."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "W nocy może wystąpić gołoledź, więc rano lepiej pójść pieszo.",
+    "russian": "Ночью возможен гололёд, так что утром лучше пойти пешком."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Z powodu porywistego wiatru na morzu pojawiły się białe bałwany.",
+    "russian": "Из-за порывистого ветра на море появились белые барашки."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Po odwilży z naszego bałwana została tylko marchewka.",
+    "russian": "После оттепели от нашего снеговика осталась только морковка."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Chciałbym umówić się na wizytę u laryngologa. Czy jest wolny termin na dziś?",
+    "russian": "Я хотел бы записаться к отоларингологу. Есть свободное время на сегодня?"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Panie doktorze, od trzech dni mam zatkane prawe ucho.",
+    "russian": "Доктор, уже три дня у меня заложено правое ухо."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Na początku miałem tylko katar, a teraz boli mnie przy przełykaniu.",
+    "russian": "Сначала у меня был только насморк, а теперь мне больно глотать."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "W nocy budziłem się sześć razy, bo coś spływało mi z nosa do gardła.",
+    "russian": "Ночью я просыпался шесть раз, потому что у меня что-то стекало из носа в горло."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Rano odkrztuszam żółtawą flegmę, a wieczorem drapie mnie w gardle.",
+    "russian": "По утрам я откашливаю желтоватую мокроту, а вечером у меня першит в горле."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Czy mógłby pan sprawdzić, czy mam powiększone węzły chłonne?",
+    "russian": "Не могли бы вы проверить, увеличены ли у меня лимфатические узлы?"
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Wczoraj rozmawiałem z doktorem, a dziś pokażę mu wyniki badania.",
+    "russian": "Вчера я говорил с врачом, а сегодня покажу ему результаты обследования."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Kiedy jestem przeziębiony, rezygnuję z ćwiczeń aerobowych.",
+    "russian": "Когда я простужен, я пропускаю аэробные упражнения."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Po długiej przerwie zauważyłem, że tracę masę mięśniową.",
+    "russian": "После долгого перерыва я заметил, что теряю мышечную массу."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Pokaż mi zestaw ćwiczeń na mięśnie pleców i szyi.",
+    "russian": "Покажи мне комплекс упражнений для мышц спины и шеи."
+  },
+  {
+    "section": "15.12.2026 · Droga, pogoda i zdrowie",
+    "polish": "Rozmawialiśmy o designie menu, a ja myślałem tylko o toście z roztopionym serem.",
+    "russian": "Мы говорили о дизайне меню, а я думал только о тосте с расплавленным сыром."
   }
 ];

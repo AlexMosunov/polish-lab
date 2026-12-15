@@ -1,0 +1,112 @@
+const $ = (id) => document.getElementById(id);
+const messages = {
+  sections: ["Усі розділи", "Wszystkie działy"],
+  base: ["Основний", "Podstawowy"],
+  series: ["Серія", "Seria"],
+  goal: ["Денну мету досягнуто ✓", "Cel osiągnięty ✓"],
+  tagline: [
+    "PERSONAL LANGUAGE STUDIO · A2–B1",
+    "OSOBISTE STUDIO JĘZYKOWE · A2–B1",
+  ],
+  subtitle: [
+    `Карток — ${cards.length} · Active recall`,
+    `Liczba fiszek — ${cards.length} · Aktywne przypominanie`,
+  ],
+  todayLabel: ["Сьогодні", "Dzisiaj"],
+  masterLabel: ["Засвоєно*", "Opanowane*"],
+  dueLabel: ["До повторення", "Do powtórki"],
+  mix: ["Змішаний", "Mieszany"],
+  write: ["Письмовий переклад", "Tłumaczenie pisemne"],
+  due: ["На сьогодні", "Na dziś"],
+  all: ["Усі картки", "Wszystkie fiszki"],
+  hard: ["Складні", "Trudne"],
+  sent: ["Речення", "Zdania"],
+  modeLabel: ["Режим", "Tryb"],
+  filterLabel: ["Колода", "Zestaw"],
+  placeholder: ["Напиши польською", "Napisz po polsku"],
+  check: ["Перевірити", "Sprawdź"],
+  bad: ["Повторити", "Powtórz"],
+  good: ["Знаю ✓", "Umiem ✓"],
+  shuffle: ["Перемішати", "Wymieszaj"],
+  export: ["Експорт прогресу", "Eksport postępów"],
+  import: ["Імпорт", "Import"],
+  foot: [
+    "* Засвоєно після трьох успішних повторень поспіль. Прогрес зберігається в браузері. Експортуй резервну копію. Озвучення залежить від голосів на пристрої. Інтервали повторення — 1, 3, 7, 14 і 30 днів.",
+    "* Opanowane: 3 poprawne powtórki z rzędu. Postępy są zapisywane w przeglądarce. Wyeksportuj kopię zapasową. Wymowa zależy od głosów dostępnych na urządzeniu. Odstępy: 1, 3, 7, 14 i 30 dni.",
+  ],
+  storage: [
+    "Сховище недоступне. Експортуй прогрес.",
+    "Pamięć lokalna jest niedostępna. Wyeksportuj postępy.",
+  ],
+  empty: ["Колоду пройдено!", "Zestaw ukończony!"],
+  choose: ["Вибери іншу колоду", "Wybierz inny zestaw"],
+  rate: ["Оціни відповідь", "Oceń odpowiedź"],
+  reveal: ["Натисни, щоб побачити відповідь", "Kliknij, aby zobaczyć odpowiedź"],
+  match: ["Збігається ✓", "Poprawnie ✓"],
+  compare: [
+    "Порівняй зі зразком. Можливі й інші правильні відповіді.",
+    "Porównaj z odpowiedzią wzorcową. Inny poprawny wariant również jest możliwy.",
+  ],
+  noSpeech: ["Озвучення недоступне", "Odtwarzanie wymowy jest niedostępne"],
+  replace: ["Замінити поточний прогрес?", "Zastąpić obecne postępy?"],
+  invalid: ["Неправильний файл прогресу", "Nieprawidłowy plik postępów"],
+  prevLabel: ["Попередня картка", "Poprzednia fiszka"],
+  nextLabel: ["Наступна картка", "Następna fiszka"],
+  speakLabel: ["Озвучити польською", "Odtwórz wymowę po polsku"],
+  progressLabel: ["Відповіді в серії", "Odpowiedzi w serii"],
+};
+let locale = "uk";
+try {
+  if (localStorage.getItem("polish-lab-language") === "pl") locale = "pl";
+} catch {}
+const t = (k) => messages[k][locale === "pl" ? 1 : 0];
+function setLanguage(next) {
+  const old = locale;
+  const oldMessage = $("message").textContent;
+  locale = next;
+  document.documentElement.lang = locale;
+  try {
+    localStorage.setItem("polish-lab-language", locale);
+  } catch {}
+  for (const k of [
+    "sections",
+    "tagline",
+    "subtitle",
+    "todayLabel",
+    "masterLabel",
+    "dueLabel",
+    "check",
+    "bad",
+    "good",
+    "shuffle",
+    "export",
+    "import",
+    "foot",
+  ])
+    $(k).textContent = t(k);
+  for (const k of ["mix", "write", "due", "all", "hard", "sent"])
+    document.querySelector(
+      '#mode option[value="' + k + '"], #filter option[value="' + k + '"]',
+    ).textContent = t(k);
+  $("mode").setAttribute("aria-label", t("modeLabel"));
+  $("filter").setAttribute("aria-label", t("filterLabel"));
+  $("typed").placeholder = t("placeholder");
+  $("typed").setAttribute("aria-label", t("placeholder"));
+  for (const k of ["prev", "next", "speak", "progress"])
+    $(k).setAttribute("aria-label", t(k + "Label"));
+  for (const l of ["uk", "pl"])
+    $("lang-" + l).setAttribute("aria-pressed", String(locale === l));
+  $("section").setAttribute("aria-label", t("sections"));
+  $("section").options[1].textContent = t("base");
+  const translation = locale === "pl" ? "Tłumaczenie" : "Переклад";
+  $("mode").querySelector('[value="pl"]').textContent = "PL → " + translation;
+  $("mode").querySelector('[value="en"]').textContent = translation + " → PL";
+  sections.forEach((name, index) => {
+    if (name === "На каждый день")
+      $("section").options[index + 1].textContent = locale === "pl" ? "Na co dzień" : "На щодень";
+  });
+  render();
+  for (const k of ["storage", "match", "compare"])
+    if (oldMessage === messages[k][old === "pl" ? 1 : 0])
+      $("message").textContent = t(k);
+}

@@ -26,9 +26,6 @@ function renderPractice() {
   const item = list[practiceIndex];
   $("library").textContent = label("Увесь словник", "Cały słownik");
   $("mainLink").textContent = label("Основний", "Podstawowy") + " · " + mainCount;
-  $("lessonTitle").textContent = label("На щодень", "Na co dzień");
-  $("lessonLink").textContent = label("Слова й фрази", "Słowa i zwroty") + " · " + dailyCards.length;
-  $("sentenceLink").textContent = label("Переклад речень", "Tłumaczenie zdań") + " · " + dailyExercises.length;
   $("practiceLink").hidden = active || !list.length;
   $("practiceLink").textContent =
     label("Одразу до перекладу", "Przejdź do tłumaczenia") + " · " + list.length;

@@ -6,10 +6,7 @@ const sections = [
 sections.forEach((name, index) =>
   $("section").add(new Option(name, String(index))),
 );
-const dailySection = sections.indexOf("На каждый день");
-const dailyCards = cards.filter(card => card.section === sections[dailySection]);
-const dailyExercises = exercises.filter(item => item.section === sections[dailySection]);
-const mainCount = cards.filter(card => !card.section).length;
+const mainCount = cards.filter((card) => !card.section).length;
 let order = cards.map((_, i) => i),
   position = 0,
   reverse = false,
@@ -21,7 +18,11 @@ function filteredIndices() {
     if (selected !== "" && cards[i].section !== sections[selected])
       return false;
     const text = cards[i].polish;
-    const type = /[.!?]$/.test(text) ? "sent" : /\s/.test(text) ? "phrases" : "words";
+    const type = /[.!?]$/.test(text)
+      ? "sent"
+      : /\s/.test(text)
+        ? "phrases"
+        : "words";
     const record = rec(i);
     return (
       filter === "all" ||
@@ -175,8 +176,9 @@ $("lang-uk").onclick = () => setLanguage("uk");
 $("lang-pl").onclick = () => setLanguage("pl");
 
 const query = new URLSearchParams(location.search);
-if (query.has("lesson") && dailySection >= 0) {
-  $("section").value = String(dailySection);
+const requested = lessons.find((lesson) => lesson.key === query.get("lesson"));
+if (requested && sections.includes(requested.section)) {
+  $("section").value = String(sections.indexOf(requested.section));
   $("section").onchange();
   if (query.has("practice") && tasks().length) startPractice();
 } else if (query.has("main")) {

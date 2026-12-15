@@ -43,7 +43,10 @@ const messages = {
   empty: ["Колоду пройдено!", "Zestaw ukończony!"],
   choose: ["Вибери іншу колоду", "Wybierz inny zestaw"],
   rate: ["Оціни відповідь", "Oceń odpowiedź"],
-  reveal: ["Натисни, щоб побачити відповідь", "Kliknij, aby zobaczyć odpowiedź"],
+  reveal: [
+    "Натисни, щоб побачити відповідь",
+    "Kliknij, aby zobaczyć odpowiedź",
+  ],
   match: ["Збігається ✓", "Poprawnie ✓"],
   compare: [
     "Порівняй зі зразком. Можливі й інші правильні відповіді.",
@@ -86,7 +89,16 @@ function setLanguage(next) {
     "foot",
   ])
     $(k).textContent = t(k);
-  for (const k of ["mix", "write", "due", "all", "hard", "words", "phrases", "sent"])
+  for (const k of [
+    "mix",
+    "write",
+    "due",
+    "all",
+    "hard",
+    "words",
+    "phrases",
+    "sent",
+  ])
     document.querySelector(
       '#mode option[value="' + k + '"], #filter option[value="' + k + '"]',
     ).textContent = t(k);
@@ -104,11 +116,38 @@ function setLanguage(next) {
   $("mode").querySelector('[value="pl"]').textContent = "PL → " + translation;
   $("mode").querySelector('[value="en"]').textContent = translation + " → PL";
   sections.forEach((name, index) => {
-    if (name === "На каждый день")
-      $("section").options[index + 1].textContent = locale === "pl" ? "Na co dzień" : "На щодень";
+    if (name)
+      $("section").options[index + 1].textContent = sectionLabel(name, locale);
   });
+  renderLessonLinks();
   render();
   for (const k of ["storage", "match", "compare"])
     if (oldMessage === messages[k][old === "pl" ? 1 : 0])
       $("message").textContent = t(k);
+}
+
+function renderLessonLinks() {
+  const container = $("lessons");
+  container.replaceChildren();
+  for (const lesson of [...lessons].reverse()) {
+    const count = cards.filter(
+      (card) => card.section === lesson.section,
+    ).length;
+    if (!count) continue;
+    const title = document.createElement("strong");
+    title.textContent = lesson[locale];
+    const row = document.createElement("div");
+    row.className = "lessonLinks";
+    const link = document.createElement("a");
+    link.href = "?lesson=" + lesson.key;
+    link.textContent = label("Слова й фрази", "Słowa i zwroty") + " · " + count;
+    const practice = document.createElement("a");
+    practice.href = link.getAttribute("href") + "&practice";
+    practice.textContent =
+      label("Переклад речень", "Tłumaczenie zdań") +
+      " · " +
+      exercises.filter((item) => item.section === lesson.section).length;
+    row.append(link, practice);
+    container.append(title, row);
+  }
 }

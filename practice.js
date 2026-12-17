@@ -24,11 +24,14 @@ function renderPractice() {
   const list = tasks();
   const active = practiceIndex >= 0;
   const item = list[practiceIndex];
-  $("library").textContent = label("Увесь словник", "Cały słownik");
-  $("mainLink").textContent = label("Основний", "Podstawowy") + " · " + mainCount;
+  $("library").querySelector("span").textContent = label("Словник", "Słownik");
+  $("mainLink").textContent =
+    label("Основний", "Podstawowy") + " · " + mainCount;
   $("practiceLink").hidden = active || !list.length;
   $("practiceLink").textContent =
-    label("Одразу до перекладу", "Przejdź do tłumaczenia") + " · " + list.length;
+    label("Одразу до перекладу", "Przejdź do tłumaczenia") +
+    " · " +
+    list.length;
   $("trainer").hidden = active;
   $("mode").parentElement.hidden = active;
   $("practice").hidden = !active;
@@ -41,8 +44,7 @@ function renderPractice() {
       list.length
     : label("Розділ пройдено ✓", "Dział ukończony ✓");
   $("prompt").textContent =
-    item?.russian ??
-    label("Усі речення пройдено.", "To już wszystkie zdania.");
+    item?.russian ?? label("Усі речення пройдено.", "To już wszystkie zdania.");
   $("draft").hidden =
     $("reveal").hidden =
     $("advance").hidden =

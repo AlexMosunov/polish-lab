@@ -3,101 +3,182 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Polish Lab 2</title>
+    <title>Polish Lab</title>
+    <link rel="icon" href="mark.svg" />
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main>
-      <div class="topbar">
-        <small id="tagline">PERSONAL LANGUAGE STUDIO · A2–B1</small>
-        <div class="language" role="group" aria-label="Language / Język">
-          <button type="button" id="lang-uk" lang="uk" aria-pressed="true">
-            UA</button
-          ><button type="button" id="lang-pl" lang="pl" aria-pressed="false">
-            PL
-          </button>
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="38" alt="" /> Polish Lab</a
+        >
+        <div class="language">
+          <button id="lang-uk" lang="uk">UA</button
+          ><button id="lang-pl" lang="pl">PL</button>
         </div>
-      </div>
-      <h1>Polish Lab 🇵🇱</h1>
-      <small id="subtitle"></small>
-      <nav>
-        <a href="library.html" id="library">Словник</a>
-        <a href="?main" id="mainLink"></a>
-      </nav>
-      <div id="lessons"></div>
-      <div class="stats">
-        <div><small id="todayLabel">Сьогодні</small><b id="today"></b></div>
-        <div><small id="masterLabel">Засвоєно*</small><b id="master"></b></div>
-        <div><small id="dueLabel">До повторення</small><b id="due"></b></div>
-      </div>
-      <div class="series">
-        <small id="series"></small><small id="goal"></small>
-      </div>
-      <progress id="progress" max="20"></progress
-      ><select id="section">
-        <option value="" id="sections"></option>
-      </select>
-      <div class="row">
-        <select id="mode" aria-label="Режим">
-          <option value="mix">Змішаний</option>
-          <option value="pl">PL → Переклад</option>
-          <option value="en">Переклад → PL</option>
-          <option value="write">Письмовий переклад</option></select
-        ><select id="filter" aria-label="Колода">
-          <option value="due">На сьогодні</option>
-          <option value="all">Усі картки</option>
-          <option value="hard">Складні</option>
-          <option value="words">Слова</option>
-          <option value="phrases">Фрази</option>
-          <option value="sent">Речення</option>
-        </select>
-      </div>
-      <button id="practiceLink" hidden></button>
-      <section id="practice" hidden>
-        <small id="step" aria-live="polite"></small>
-        <p id="prompt"></p>
-        <textarea
-          id="draft"
-          lang="pl"
-          rows="4"
-          spellcheck="false"
-          autocorrect="off"
-        ></textarea>
-        <button id="reveal"></button>
-        <p id="model" lang="pl" hidden></p>
-        <div class="row">
-          <button id="back">←</button><button id="listen">🔊 Polski</button
-          ><button id="advance" class="good"></button>
-        </div>
-        <button id="return"></button>
-      </section>
-      <div id="trainer">
-        <small id="position"></small
-        ><button id="face">
-          <small id="side"></small><span id="word"></span
-          ><span id="answer" hidden></span><span id="hint"></span>
+        <button id="settingsButton" aria-label="Налаштування">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 7h18M3 17h18" />
+            <circle cx="8" cy="7" r="3" fill="var(--bg)" />
+            <circle cx="16" cy="17" r="3" fill="var(--bg)" />
+          </svg>
         </button>
-        <div id="writing" hidden>
-          <input
-            id="typed"
-            placeholder="Напиши польською"
-            autocomplete="off"
-            autocapitalize="off"
+      </header>
+      <p id="notice" role="status"></p>
+      <section id="home" hidden>
+        <small id="tagline"></small>
+        <h1 data-uk="Сьогодні" data-pl="Dzisiaj"></h1>
+        <div class="hero">
+          <small>POLISH LAB / 01</small>
+          <h2
+            data-uk="Маршрут, погода й здоров’я"
+            data-pl="Droga, pogoda i zdrowie"
+          ></h2>
+          <a
+            class="action good"
+            href="?lesson=2026-12-15"
+            data-uk="Почати урок →"
+            data-pl="Zacznij lekcję →"
+          ></a>
+        </div>
+        <div class="stats">
+          <div><small id="todayLabel">Сьогодні</small><b id="today"></b></div>
+          <div>
+            <small id="masterLabel">Засвоєно*</small><b id="master"></b>
+          </div>
+          <div><small id="dueLabel">До повторення</small><b id="due"></b></div>
+        </div>
+        <div class="series">
+          <small id="series"></small><small id="goal"></small>
+        </div>
+        <progress id="progress" max="20"></progress>
+        <a
+          class="action"
+          href="?lessons"
+          data-uk="Усі уроки →"
+          data-pl="Wszystkie lekcje →"
+        ></a>
+      </section>
+      <section id="catalog" hidden>
+        <small id="subtitle"></small>
+        <h1 data-uk="Уроки" data-pl="Lekcje"></h1>
+        <div id="lessons"></div>
+        <a class="action" href="?main" id="mainLink"></a>
+        <a
+          class="action"
+          href="?review"
+          data-uk="Повторити всі розділи"
+          data-pl="Powtórz wszystkie działy"
+        ></a>
+      </section>
+      <section id="study" hidden>
+        <a
+          href="?lessons"
+          class="breadcrumb"
+          data-uk="← Уроки"
+          data-pl="← Lekcje"
+        ></a>
+        <h2 id="lessonName"></h2>
+        <details id="options">
+          <summary data-uk="Режим і фільтри" data-pl="Tryb i filtry"></summary>
+          <select id="section">
+            <option value="" id="sections"></option>
+          </select>
+          <div class="row">
+            <select id="mode" aria-label="Режим">
+              <option value="mix">Змішаний</option>
+              <option value="pl">PL → Переклад</option>
+              <option value="en">Переклад → PL</option>
+              <option value="write">Письмовий переклад</option></select
+            ><select id="filter" aria-label="Колода">
+              <option value="due">На сьогодні</option>
+              <option value="all">Усі картки</option>
+              <option value="hard">Складні</option>
+              <option value="words">Слова</option>
+              <option value="phrases">Фрази</option>
+              <option value="sent">Речення</option>
+            </select>
+          </div>
+        </details>
+        <button id="practiceLink" hidden></button>
+        <section id="practice" hidden>
+          <small id="step" aria-live="polite"></small>
+          <p id="prompt"></p>
+          <textarea
+            id="draft"
+            lang="pl"
+            rows="4"
             spellcheck="false"
-          /><button id="check">Перевірити</button>
-          <p id="message" aria-live="polite"></p>
+            autocorrect="off"
+          ></textarea>
+          <button id="reveal"></button>
+          <p id="model" lang="pl" hidden></p>
+          <div class="row">
+            <button id="back">←</button><button id="listen">🔊 Polski</button
+            ><button id="advance" class="good"></button>
+          </div>
+          <button id="return"></button>
+        </section>
+        <div id="trainer">
+          <small id="position"></small
+          ><button id="face">
+            <small id="side"></small><span id="word"></span
+            ><span id="answer" hidden></span><span id="hint"></span>
+          </button>
+          <div id="writing" hidden>
+            <input
+              id="typed"
+              placeholder="Напиши польською"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            /><button id="check">Перевірити</button>
+            <p id="message" aria-live="polite"></p>
+          </div>
+          <div class="row">
+            <button id="bad" class="bad">Повторити</button
+            ><button id="good" class="good">Знаю ✓</button>
+          </div>
+          <div class="row">
+            <button id="prev">←</button><button id="speak">🔊 Polski</button
+            ><button id="next">→</button>
+          </div>
+          <div class="row">
+            <button id="shuffle">Перемішати</button>
+          </div>
         </div>
+      </section>
+      <dialog id="settings">
+        <form method="dialog" class="topbar">
+          <h2 data-uk="Налаштування" data-pl="Ustawienia"></h2>
+          <button aria-label="OK">✕</button>
+        </form>
+        <label
+          ><span data-uk="Тема" data-pl="Motyw"></span>
+          <select id="theme">
+            <option
+              value="system"
+              data-uk="Системна"
+              data-pl="Systemowy"
+            ></option>
+            <option value="light" data-uk="Світла" data-pl="Jasny"></option>
+            <option
+              value="dark"
+              data-uk="Темна"
+              data-pl="Ciemny"
+            ></option></select
+        ></label>
         <div class="row">
-          <button id="bad" class="bad">Повторити</button
-          ><button id="good" class="good">Знаю ✓</button>
-        </div>
-        <div class="row">
-          <button id="prev">←</button><button id="speak">🔊 Polski</button
-          ><button id="next">→</button>
-        </div>
-        <div class="row">
-          <button id="shuffle">Перемішати</button
-          ><button id="export">Експорт прогресу</button
+          <button id="export">Експорт прогресу</button
           ><button id="import">Імпорт</button
           ><input
             id="file"
@@ -106,11 +187,30 @@
             hidden
           />
         </div>
-      </div>
-      <footer id="foot">
-        * Засвоєно після трьох успішних повторень поспіль. Прогрес зберігається в браузері. Експортуй резервну копію. Озвучення залежить від голосів на пристрої. Інтервали повторення — 1, 3, 7, 14 і 30 днів.
-      </footer>
+        <footer id="foot"></footer>
+      </dialog>
+      <nav class="dock">
+        <a id="todayTab" href="index.html"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+            /></svg
+          ><span data-uk="Сьогодні" data-pl="Dzisiaj"></span
+        ></a>
+        <a id="lessonsTab" href="?lessons"
+          ><svg viewBox="0 0 24 24">
+            <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+          ><span data-uk="Уроки" data-pl="Lekcje"></span
+        ></a>
+        <a id="library" href="library.html"
+          ><svg viewBox="0 0 24 24">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" /></svg
+          ><span></span
+        ></a>
+      </nav>
     </main>
+    <script src="navigation.js"></script>
     <script src="cards.js"></script>
     <script src="lessons.js"></script>
     <script src="language.js"></script>

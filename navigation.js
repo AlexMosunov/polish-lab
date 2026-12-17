@@ -1,8 +1,8 @@
 const query = new URLSearchParams(location.search);
 const screenName = query.has("lessons")
   ? "catalog"
-  : ["lesson", "main", "review", "daily", "resume"].some((key) =>
-        query.has(key),
+  : ["lesson", "main", "topic", "favorites", "review", "daily", "resume"].some(
+        (key) => query.has(key),
       )
     ? "study"
     : "home";

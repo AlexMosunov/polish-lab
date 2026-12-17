@@ -83,14 +83,31 @@
       <section id="catalog" hidden>
         <small id="subtitle"></small>
         <h1 data-uk="Уроки" data-pl="Lekcje"></h1>
-        <div id="lessons"></div>
-        <a class="action" href="?main" id="mainLink"></a>
-        <a
-          class="action"
-          href="?review"
-          data-uk="Повторити всі розділи"
-          data-pl="Powtórz wszystkie działy"
-        ></a>
+        <div class="row switches">
+          <button
+            id="dateTab"
+            aria-pressed="true"
+            data-uk="За датою"
+            data-pl="Według daty"
+          ></button
+          ><button
+            id="topicTab"
+            aria-pressed="false"
+            data-uk="За темою"
+            data-pl="Według tematu"
+          ></button>
+        </div>
+        <div id="topics" hidden></div>
+        <div id="byDate">
+          <div id="lessons"></div>
+          <a class="action" href="?main" id="mainLink"></a>
+          <a
+            class="action"
+            href="?review"
+            data-uk="Повторити всі розділи"
+            data-pl="Powtórz wszystkie działy"
+          ></a>
+        </div>
       </section>
       <section id="study" hidden>
         <a
@@ -199,6 +216,14 @@
               data-pl="Ciemny"
             ></option></select
         ></label>
+        <label
+          ><span data-uk="Мова перекладу" data-pl="Język tłumaczenia"></span>
+          <select id="translation">
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+          </select></label
+        >
         <div class="row">
           <button id="export">Експорт прогресу</button
           ><button id="import">Імпорт</button
@@ -240,6 +265,8 @@
     <script src="practice.js"></script>
     <script src="session.js"></script>
     <script src="resume.js"></script>
+    <script src="topics.js"></script>
+    <script src="catalog.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

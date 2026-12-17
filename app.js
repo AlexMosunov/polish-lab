@@ -18,6 +18,8 @@ function filteredIndices() {
   return order.filter((i) => {
     if (selected !== "" && cards[i].section !== sections[selected])
       return false;
+    if (selectedTopic && cards[i].topic !== selectedTopic) return false;
+    if (onlyFavorites && !favorites.has(id(i))) return false;
     const text = cards[i].polish;
     const type = /[.!?]$/.test(text)
       ? "sent"
@@ -49,7 +51,8 @@ function refreshProgress() {
 setInterval(refreshProgress, 1000 * 30);
 document.addEventListener("visibilitychange", refreshProgress);
 function render() {
-  $("lessonName").textContent = $("section").selectedOptions[0].textContent;
+  $("lessonName").textContent = catalogName();
+  libraryRoute();
   renderPractice();
   renderRound();
   const indices = filteredIndices();
@@ -73,8 +76,8 @@ function render() {
   }
   const card = cards[indices[position]];
   $("side").textContent = reverse ? label("ПЕРЕКЛАД", "TŁUMACZENIE") : "POLSKI";
-  $("word").textContent = reverse ? card.translation : card.polish;
-  $("answer").textContent = reverse ? card.polish : card.translation;
+  $("word").textContent = reverse ? cardTranslation(card) : card.polish;
+  $("answer").textContent = reverse ? card.polish : cardTranslation(card);
   $("answer").hidden = !flipped;
   $("hint").textContent = flipped ? t("rate") : t("reveal");
 }
@@ -128,6 +131,8 @@ $("next").onclick = () => {
 for (const k of ["mode", "filter", "section"])
   $(k).onchange = () => {
     if (k === "section") {
+      selectedTopic = "";
+      onlyFavorites = false;
       practiceIndex = -1;
       $("filter").value = tasks().length ? "all" : "due";
       if (tasks().length) order = cards.map((_, i) => i);
@@ -191,4 +196,10 @@ if (requested && sections.includes(requested.section)) {
   showCard();
 }
 
+if (query.has("favorites") || Object.hasOwn(TopicLabels, query.get("topic"))) {
+  onlyFavorites = query.has("favorites");
+  selectedTopic = onlyFavorites ? "" : query.get("topic");
+  $("filter").value = "all";
+  showCard();
+}
 initSession();

@@ -121,6 +121,7 @@ function setLanguage(next) {
   });
   translatePage();
   renderLessonLinks();
+  renderTopics();
   render();
   for (const k of ["storage", "match", "compare"])
     if (oldMessage === messages[k][old === "pl" ? 1 : 0])

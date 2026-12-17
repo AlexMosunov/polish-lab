@@ -119,6 +119,7 @@ function setLanguage(next) {
     if (name)
       $("section").options[index + 1].textContent = sectionLabel(name, locale);
   });
+  translatePage();
   renderLessonLinks();
   render();
   for (const k of ["storage", "match", "compare"])
@@ -134,7 +135,7 @@ function renderLessonLinks() {
       (card) => card.section === lesson.section,
     ).length;
     if (!count) continue;
-    const title = document.createElement("strong");
+    const title = document.createElement("h2");
     title.textContent = lesson[locale];
     const row = document.createElement("div");
     row.className = "lessonLinks";

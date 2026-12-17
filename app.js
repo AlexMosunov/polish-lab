@@ -48,6 +48,7 @@ function refreshProgress() {
 setInterval(refreshProgress, 1000 * 30);
 document.addEventListener("visibilitychange", refreshProgress);
 function render() {
+  $("lessonName").textContent = $("section").selectedOptions[0].textContent;
   renderPractice();
   const indices = filteredIndices();
   $("master").textContent = cards.filter((_, i) => rec(i).streak >= 3).length;
@@ -175,7 +176,6 @@ setLanguage(locale);
 $("lang-uk").onclick = () => setLanguage("uk");
 $("lang-pl").onclick = () => setLanguage("pl");
 
-const query = new URLSearchParams(location.search);
 const requested = lessons.find((lesson) => lesson.key === query.get("lesson"));
 if (requested && sections.includes(requested.section)) {
   $("section").value = String(sections.indexOf(requested.section));

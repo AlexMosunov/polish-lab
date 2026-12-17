@@ -44,6 +44,20 @@ class Browser(unittest.TestCase):
         self.page.close()
         self.assertEqual(self.errors, [])
 
+    def test_navigation(self):
+        p = self.page
+        p.goto(self.base)
+        p.click('#settingsButton')
+        p.select_option('#theme', 'dark')
+        p.keyboard.press('Escape')
+        p.click('#lessonsTab')
+        self.assertEqual(p.locator('html').get_attribute('data-theme'), 'dark')
+        p.click('a[href="?lesson=1"]')
+        self.assertTrue(p.is_visible('#face'))
+        self.assertLess(p.locator('#good').bounding_box()['y'], 740)
+        p.go_back()
+        self.assertTrue(p.is_visible('#catalog'))
+
     def test_links(self):
         p = self.page
         for path, count in [('?main',482), ('?lesson=1',78), ('?lesson=2026-12-15',67)]:
@@ -65,10 +79,13 @@ class Browser(unittest.TestCase):
             self.assertEqual(p.locator('#progress').evaluate('el => el.value'), (n-1)%20+1)
         p.reload()
         self.assertEqual(p.inner_text('#today'), '21')
+        p.click('#settingsButton')
         with p.expect_download() as download:
             p.click('#export')
+        p.keyboard.press('Escape')
         p.click('#face')
         p.click('#bad')
+        p.click('#settingsButton')
         p.on('dialog', lambda dialog: dialog.accept())
         p.set_input_files('#file', download.value.path())
         p.wait_for_function("document.getElementById('today').textContent==='21'")

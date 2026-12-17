@@ -151,5 +151,16 @@ function renderLessonLinks() {
       exercises.filter((item) => item.section === lesson.section).length;
     row.append(link, practice);
     container.append(title, row);
+    const countTiles = exercises.filter(
+      (item) => item.section === lesson.section && WordBlocks[item.polish],
+    ).length;
+    if (countTiles) {
+      const tiles = document.createElement("a");
+      tiles.href = practice.getAttribute("href") + "&blocks";
+      tiles.className = "action tileLink";
+      tiles.textContent =
+        label("Скласти речення", "Ułóż zdania") + " · " + countTiles;
+      container.append(tiles);
+    }
   }
 }

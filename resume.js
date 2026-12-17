@@ -101,6 +101,7 @@ function restoreSession(x) {
   return true;
 }
 function homePanel() {
+  Rewards.render($("collection"), locale, state.days);
   const x = readSession();
   $("continue").hidden = !x;
   if (x)
@@ -140,6 +141,14 @@ function moveRound(rating) {
   if (position + 1 < round.indices.length) showCard(1);
   else {
     round.done = true;
+    if (round.known + round.missed)
+      Rewards.record({
+        id: attemptId,
+        kind: "session",
+        day: day(),
+        independent: round.known,
+        assisted: round.missed,
+      });
     render();
   }
 }

@@ -44,6 +44,7 @@ function backup() {
     days: state.days,
     settings,
     favorites: [...favorites],
+    rewards: Rewards.read(),
   };
 }
 $("export").onclick = () => {
@@ -63,6 +64,7 @@ $("file").onchange = async () => {
     const x = JSON.parse(await file.text());
     if (
       !validProgress(x) ||
+      !Rewards.valid(x.rewards) ||
       (x.settings !== undefined &&
         (!objectMap(x.settings) ||
           !Object.entries(x.settings).every(
@@ -85,6 +87,7 @@ $("file").onchange = async () => {
       preferences.write(k, v);
     if (x.favorites)
       preferences.write("favorites", JSON.stringify(x.favorites));
+    Rewards.restore(x.rewards);
     preferences.write("resume", "");
     location.replace("index.html");
   } catch {

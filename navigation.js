@@ -1,7 +1,9 @@
 const query = new URLSearchParams(location.search);
 const screenName = query.has("lessons")
   ? "catalog"
-  : ["lesson", "main", "review"].some((key) => query.has(key))
+  : ["lesson", "main", "review", "daily", "resume"].some((key) =>
+        query.has(key),
+      )
     ? "study"
     : "home";
 document.getElementById(screenName).hidden = false;

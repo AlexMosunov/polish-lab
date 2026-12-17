@@ -12,6 +12,7 @@ let order = cards.map((_, i) => i),
   reverse = false,
   flipped = false;
 function filteredIndices() {
+  if (round) return round.indices;
   const selected = $("section").value;
   const filter = $("filter").value;
   return order.filter((i) => {
@@ -50,11 +51,11 @@ document.addEventListener("visibilitychange", refreshProgress);
 function render() {
   $("lessonName").textContent = $("section").selectedOptions[0].textContent;
   renderPractice();
+  renderRound();
   const indices = filteredIndices();
   $("master").textContent = cards.filter((_, i) => rec(i).streak >= 3).length;
-  $("due").textContent = cards.filter(
-    (_, i) => rec(i).due <= Date.now(),
-  ).length;
+  if (screenName === "home") homePanel();
+  if (position >= indices.length) position = 0;
   refreshProgress();
   $("position").textContent = indices.length
     ? `${position + 1} / ${indices.length}`
@@ -106,6 +107,7 @@ function rateCard(known) {
   state.days[day()] = (state.days[day()] || 0) + 1;
   save();
   refreshProgress();
+  if (round) return moveRound(known);
   if (finishWords(indices)) return;
   if (filteredIndices().includes(i)) position++;
   showCard();
@@ -120,6 +122,7 @@ $("prev").onclick = () => {
   if (position || !tasks().length) showCard(-1);
 };
 $("next").onclick = () => {
+  if (round) return moveRound(null);
   if (!finishWords(filteredIndices())) showCard(1);
 };
 for (const k of ["mode", "filter", "section"])
@@ -187,3 +190,5 @@ if (requested && sections.includes(requested.section)) {
   $("filter").value = "all";
   showCard();
 }
+
+initSession();

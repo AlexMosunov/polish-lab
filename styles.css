@@ -442,3 +442,23 @@ article p {
   background: var(--mint);
   color: var(--onmint);
 }
+#feedback:not(:empty) {
+  margin-block: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: var(--mint);
+  background: var(--raised);
+  font-weight: 600;
+}
+#feedback[data-status="retry"] {
+  color: var(--peach);
+}
+#practice #back {
+  flex: 0 0 46px;
+}
+#practice #model {
+  margin: 12px 0 18px;
+}
+#practice #prompt {
+  line-height: 1.35;
+}

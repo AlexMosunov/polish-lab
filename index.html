@@ -145,11 +145,26 @@
           <textarea
             id="draft"
             lang="pl"
-            rows="4"
+            rows="3"
             spellcheck="false"
             autocorrect="off"
           ></textarea>
-          <button id="reveal"></button>
+          <div class="row">
+            <button
+              id="verify"
+              class="good"
+              data-uk="Перевірити"
+              data-pl="Sprawdź"
+            ></button>
+            <button id="reveal"></button>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+          <button
+            id="accept"
+            data-uk="Зміст збігається"
+            data-pl="Sens się zgadza"
+            hidden
+          ></button>
           <p id="model" lang="pl" hidden></p>
           <div class="row">
             <button id="back">←</button><button id="listen">🔊 Polski</button
@@ -262,6 +277,8 @@
     <script src="lessons.js"></script>
     <script src="language.js"></script>
     <script src="progress.js"></script>
+    <script src="tasks.js"></script>
+    <script src="answers.js"></script>
     <script src="practice.js"></script>
     <script src="session.js"></script>
     <script src="resume.js"></script>

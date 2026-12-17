@@ -7,6 +7,11 @@ const tasks = () =>
       ? item.topic === selectedTopic
       : item.section === sections[$("section").value],
   );
+const attempts = new Map();
+function attemptFor(item) {
+  if (!attempts.has(item)) attempts.set(item, { status: "", assisted: false });
+  return attempts.get(item);
+}
 const label = (uk, pl) => (locale === "pl" ? pl : uk);
 
 function finishWords(indices) {
@@ -47,36 +52,88 @@ function renderPractice() {
       " / " +
       list.length
     : label("Розділ пройдено ✓", "Dział ukończony ✓");
-  $("prompt").textContent =
-    item?.russian ?? label("Усі речення пройдено.", "To już wszystkie zdania.");
-  $("draft").hidden =
-    $("reveal").hidden =
-    $("advance").hidden =
-    $("listen").hidden =
-      !item;
+
+  const language = $("translation").value;
+  const translation = WritingTasks[item?.polish]?.[language];
+  $("prompt").lang = !item ? locale : translation ? language : "ru";
+  $("prompt").textContent = item
+    ? translation || (language === "ru" ? "" : "RU · ") + item.russian
+    : label("Усі речення пройдено.", "To już wszystkie zdania.");
+  $("draft").hidden = $("advance").hidden = $("listen").hidden = !item;
   $("draft").placeholder = label(
     "Напиши переклад польською",
     "Napisz tłumaczenie po polsku",
   );
   $("draft").value = drafts.get(item) ?? "";
-  $("model").hidden = true;
   $("model").textContent = item?.polish ?? "";
-  $("listen").disabled = true;
   $("reveal").textContent = label("Показати відповідь", "Pokaż odpowiedź");
   $("advance").textContent =
     practiceIndex === list.length - 1
       ? label("Завершити", "Zakończ")
       : label("Далі →", "Dalej →");
-  $("advance").disabled = true;
   $("return").textContent = label("До карток", "Do fiszek");
+  renderResult(item);
+}
+
+function renderResult(item) {
+  const status = item ? attemptFor(item).status : "";
+  const messages = {
+    correct: label("Правильно ✓", "Dobrze ✓"),
+    accent: label(
+      "Зараховано ✓ Зверни увагу на польські літери.",
+      "Zaliczone ✓ Zwróć uwagę na polskie litery.",
+    ),
+    retry: label(
+      "Перевір написання й зміст. Спробуй ще раз.",
+      "Sprawdź pisownię i sens. Spróbuj ponownie.",
+    ),
+    compare: label(
+      "Можливі різні переклади. Порівняй свій варіант із прикладом.",
+      "Są różne tłumaczenia. Porównaj swoją wersję z przykładem.",
+    ),
+    reviewed: label("Самоперевірку завершено.", "Sprawdzono samodzielnie."),
+    shown: label("Приклад перекладу", "Przykładowe tłumaczenie"),
+  };
+  const showModel = !!status && status !== "retry";
+  $("feedback").textContent = messages[status] || "";
+  $("feedback").dataset.status = status;
+  $("model").hidden = $("listen").disabled = !showModel;
+  $("reveal").hidden = $("verify").hidden = !item || showModel;
+  $("verify").disabled = !$("draft").value.trim();
+  $("accept").hidden = status !== "compare";
+  $("advance").disabled = !showModel || status === "compare";
 }
 $("practiceLink").onclick = startPractice;
-$("draft").oninput = () => drafts.set(tasks()[practiceIndex], $("draft").value);
-$("reveal").onclick = () => {
-  $("model").hidden = false;
-  $("reveal").hidden = true;
-  $("listen").disabled = $("advance").disabled = false;
+function editAnswer() {
+  const item = tasks()[practiceIndex];
+  if (!item) return;
+  drafts.set(item, $("draft").value);
+  attemptFor(item).status = "";
+  renderResult(item);
+}
+$("draft").oninput = editAnswer;
+function setResult(status) {
+  const item = tasks()[practiceIndex];
+  const attempt = attemptFor(item);
+  attempt.status = status;
+  // Seeing a model before a successful retry counts as help.
+  if (["shown", "compare"].includes(status)) attempt.assisted = true;
+  renderResult(item);
+}
+$("verify").onclick = () => {
+  const item = tasks()[practiceIndex];
+  const extra = WritingTasks[item.polish];
+  setResult(
+    Answers.check(
+      $("draft").value,
+      item.polish,
+      extra?.alternatives,
+      extra?.rules,
+    ),
+  );
 };
+$("accept").onclick = () => setResult("reviewed");
+$("reveal").onclick = () => setResult("shown");
 $("listen").onclick = () => pronounce(tasks()[practiceIndex].polish);
 $("advance").onclick = () => {
   practiceIndex++;

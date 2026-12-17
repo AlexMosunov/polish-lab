@@ -38,7 +38,14 @@ function normalizeSearch(text) {
     .trim();
 }
 
-const entries = [...cards, ...exercises].map((item, index) => ({
+const entries = [
+  ...cards,
+  ...exercises.map((item) => ({
+    ...WritingTasks[item.polish],
+    ...item,
+    ru: item.russian,
+  })),
+].map((item, index) => ({
   ...item,
   index,
   key: JSON.stringify([item.polish, item.translation ?? item.russian]),
@@ -123,10 +130,10 @@ function renderMeaning(cell, item, reveal = false) {
     return;
   }
   const preferred = $("translation").value;
-  const actual = item.russian ? "ru" : item[preferred] ? preferred : "en";
+  const actual = item[preferred] ? preferred : item.en ? "en" : "ru";
   const text = document.createElement("span");
   text.lang = actual;
-  text.textContent = item.russian ?? item[actual];
+  text.textContent = item[actual];
   cell.replaceChildren(text);
   if (preferred !== actual) {
     const info = document.createElement("small");

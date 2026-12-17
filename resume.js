@@ -53,7 +53,8 @@ function saveSession() {
       round,
       typed: $("typed").value,
       draft: $("draft").value,
-      revealed: practiceIndex >= 0 && !$("model").hidden,
+      attempt:
+        practiceIndex >= 0 ? attemptFor(tasks()[practiceIndex]) : undefined,
       title: $("lessonName").textContent,
       step:
         practiceIndex < 0 ? $("position").textContent : $("step").textContent,
@@ -79,6 +80,8 @@ function restoreSession(x) {
   if (practiceIndex >= 0 && tasks()[practiceIndex])
     drafts.set(tasks()[practiceIndex], x.draft);
   $("typed").value = x.typed;
+  if (x.attempt && practiceIndex >= 0 && tasks()[practiceIndex])
+    attempts.set(tasks()[practiceIndex], x.attempt);
   render();
   if (x.revealed && practiceIndex >= 0) $("reveal").click();
   return true;

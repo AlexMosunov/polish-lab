@@ -63,3 +63,5 @@ Commit the workbook with the generated `cards.js` and `docs/dictionary.csv`. Inc
 | [progress.js](progress.js) | Local storage and JSON backups |
 | [language.js](language.js) and [lessons.js](lessons.js) | Interface labels and lesson links |
 | [library.html](library.html) and [library.js](library.js) | Dictionary search and filters. Word, phrase and sentence labels use spaces and punctuation as clues. |
+
+[Phase 1 development plan and review order](docs/phase-1.md)

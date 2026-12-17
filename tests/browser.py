@@ -1,0 +1,101 @@
+"""Run from the repository root with Python Playwright and Chromium."""
+import os
+import shutil
+import threading
+import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class StaticHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Browser(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticHandler, directory=ROOT))
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.base = f'http://127.0.0.1:{cls.server.server_port}/'
+        cls.pw = sync_playwright().start()
+        engine = os.getenv('ENGINE', 'chromium')
+        executable = shutil.which('chromium') if engine == 'chromium' else None
+        cls.browser = getattr(cls.pw, engine).launch(executable_path=executable)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def setUp(self):
+        self.page = self.browser.new_page(viewport={'width': 390, 'height': 844})
+        self.page.set_default_timeout(2500)
+        self.errors = []
+        self.page.on('pageerror', lambda e: self.errors.append(str(e)))
+
+    def tearDown(self):
+        self.page.close()
+        self.assertEqual(self.errors, [])
+
+    def test_links(self):
+        p = self.page
+        for path, count in [('?main',482), ('?lesson=1',78), ('?lesson=2026-12-15',67)]:
+            p.goto(self.base + path)
+            self.assertEqual(p.inner_text('#position'), f'1 / {count}')
+        p.click('#lang-pl')
+        p.reload()
+        self.assertEqual(p.locator('html').get_attribute('lang'), 'pl')
+        p.goto(self.base + 'library.html')
+        self.assertEqual(p.locator('article').count(), 673)
+
+    def test_round_and_backup(self):
+        p = self.page
+        p.goto(self.base + '?main')
+        p.click('#next')
+        self.assertEqual(p.inner_text('#today'), '0')
+        for n in range(1,22):
+            p.evaluate("() => {document.querySelector('#face').click(); document.querySelector('#good').click()}")
+            self.assertEqual(p.locator('#progress').evaluate('el => el.value'), (n-1)%20+1)
+        p.reload()
+        self.assertEqual(p.inner_text('#today'), '21')
+        with p.expect_download() as download:
+            p.click('#export')
+        p.click('#face')
+        p.click('#bad')
+        p.on('dialog', lambda dialog: dialog.accept())
+        p.set_input_files('#file', download.value.path())
+        p.wait_for_function("document.getElementById('today').textContent==='21'")
+
+    def test_last_card(self):
+        p = self.page
+        for action in ['next','good','bad']:
+            p.goto(self.base + '?lesson=1')
+            p.evaluate("for(let i=1;i<78;i++)document.querySelector('#next').click()")
+            if action != 'next':
+                p.click('#face')
+            p.click('#'+action)
+            self.assertTrue(p.inner_text('#step').endswith('1 / 20'))
+            p.fill('#draft','Próba')
+            p.click('#reveal')
+            p.click('#advance')
+            p.click('#back')
+            self.assertEqual(p.input_value('#draft'), 'Próba')
+
+    def test_mobile(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        self.assertTrue(p.inner_text('#step').endswith('1 / 26'))
+        for width in [320,390,430,1100]:
+            p.set_viewport_size({'width':width,'height':844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+
+
+if __name__ == '__main__':
+    unittest.main()

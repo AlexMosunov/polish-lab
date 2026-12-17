@@ -58,6 +58,25 @@ class Browser(unittest.TestCase):
         p.go_back()
         self.assertTrue(p.is_visible('#catalog'))
 
+    def test_resume_and_daily(self):
+        p = self.page
+        p.goto(self.base)
+        self.assertEqual(p.inner_text('#due'), '0')
+        p.click('a[href="?daily=5"]')
+        p.click('#face')
+        p.click('#bad')
+        word = p.inner_text('#word')
+        p.reload()
+        self.assertEqual(p.inner_text('#word'), word)
+        for _ in range(4):
+            p.click('#next')
+        self.assertTrue(p.is_visible('#finishRound'))
+        p.goto(self.base + '?lesson=1&practice')
+        p.fill('#draft', 'Mój szkic')
+        p.click('#todayTab')
+        p.click('#continue')
+        self.assertEqual(p.input_value('#draft'), 'Mój szkic')
+
     def test_links(self):
         p = self.page
         for path, count in [('?main',482), ('?lesson=1',78), ('?lesson=2026-12-15',67)]:

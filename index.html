@@ -37,18 +37,30 @@
       <section id="home" hidden>
         <small id="tagline"></small>
         <h1 data-uk="Сьогодні" data-pl="Dzisiaj"></h1>
+        <a id="continue" class="action" href="?resume" hidden></a>
         <div class="hero">
-          <small>POLISH LAB / 01</small>
-          <h2
-            data-uk="Маршрут, погода й здоров’я"
-            data-pl="Droga, pogoda i zdrowie"
-          ></h2>
-          <a
-            class="action good"
-            href="?lesson=2026-12-15"
-            data-uk="Почати урок →"
-            data-pl="Zacznij lekcję →"
-          ></a>
+          <small id="newCount"></small>
+          <h2 data-uk="Скільки маєш часу?" data-pl="Ile masz czasu?"></h2>
+          <div class="row durations">
+            <a
+              href="?daily=5"
+              class="action good"
+              data-uk="5 хв"
+              data-pl="5 min"
+            ></a
+            ><a
+              href="?daily=10"
+              class="action good"
+              data-uk="10 хв"
+              data-pl="10 min"
+            ></a
+            ><a
+              href="?daily=15"
+              class="action good"
+              data-uk="15 хв"
+              data-pl="15 min"
+            ></a>
+          </div>
         </div>
         <div class="stats">
           <div><small id="todayLabel">Сьогодні</small><b id="today"></b></div>
@@ -128,6 +140,16 @@
           </div>
           <button id="return"></button>
         </section>
+        <div id="finishRound" hidden class="hero">
+          <h2 data-uk="Раунд завершено!" data-pl="Runda zakończona!"></h2>
+          <p id="roundScore"></p>
+          <a
+            class="action good"
+            href="index.html"
+            data-uk="Ще один раунд →"
+            data-pl="Jeszcze jedna runda →"
+          ></a>
+        </div>
         <div id="trainer">
           <small id="position"></small
           ><button id="face">
@@ -216,6 +238,8 @@
     <script src="language.js"></script>
     <script src="progress.js"></script>
     <script src="practice.js"></script>
+    <script src="session.js"></script>
+    <script src="resume.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

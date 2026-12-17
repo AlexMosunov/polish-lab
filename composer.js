@@ -1,0 +1,83 @@
+// The keyboard draft and tile order survive a mode switch independently.
+let blocksOnly = query.has("blocks");
+function composition(item) {
+  const data = WordBlocks[item?.polish];
+  if (!data) return;
+  const attempt = attemptFor(item);
+  if (!attempt.composer)
+    attempt.composer = {
+      tiles: blocksOnly,
+      order: BlockBuilder.shuffle(data.blocks),
+      selected: [],
+      hints: 0,
+    };
+  return attempt.composer;
+}
+function currentAnswer(item) {
+  const state = composition(item);
+  return state?.tiles
+    ? BlockBuilder.assemble(WordBlocks[item.polish].blocks, state.selected)
+    : $("draft").value;
+}
+function renderComposer(item) {
+  const state = composition(item);
+  $("composer").hidden = !state;
+  $("draft").hidden = !item || !!state?.tiles;
+  if (!state) return;
+  const { blocks, hints } = WordBlocks[item.polish];
+  if (state.tiles) attemptFor(item).assisted = true;
+  $("keyboardMode").setAttribute("aria-pressed", String(!state.tiles));
+  $("tileMode").setAttribute("aria-pressed", String(state.tiles));
+  $("board").hidden = !state.tiles;
+  const tile = (id) => {
+    const button = document.createElement("button");
+    button.textContent = blocks[id];
+    button.dataset.id = id;
+    button.onclick = () => {
+      state.selected = BlockBuilder.toggle(state.selected, id);
+      refreshComposer(item);
+    };
+    return button;
+  };
+  $("sentence").replaceChildren(...state.selected.map(tile));
+  $("bank").replaceChildren(
+    ...state.order.filter((id) => !state.selected.includes(id)).map(tile),
+  );
+  $("emptyBoard").hidden = !!state.selected.length;
+  $("clearBoard").hidden = !state.selected.length;
+  $("clues").hidden = !state.hints;
+  $("clues").textContent = hints.slice(0, state.hints).join("  ·  ");
+  $("getHint").disabled = state.hints >= hints.length;
+  $("getHint").textContent =
+    label("Підказка", "Podpowiedź") +
+    " · " +
+    state.hints +
+    " / " +
+    hints.length;
+}
+function refreshComposer(item) {
+  attemptFor(item).status = "";
+  renderComposer(item);
+  renderResult(item);
+}
+function setMode(tiles) {
+  const item = tasks()[practiceIndex];
+  const state = composition(item);
+  if (state.tiles === tiles) return;
+  state.tiles = tiles;
+  renderPractice();
+  refreshComposer(item);
+}
+$("keyboardMode").onclick = () => setMode(false);
+$("tileMode").onclick = () => setMode(true);
+$("clearBoard").onclick = () => {
+  const item = tasks()[practiceIndex];
+  composition(item).selected = [];
+  refreshComposer(item);
+};
+$("getHint").onclick = () => {
+  const item = tasks()[practiceIndex];
+  attemptFor(item).assisted = true;
+  composition(item).hints++;
+  renderComposer(item);
+};

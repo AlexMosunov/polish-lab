@@ -40,6 +40,7 @@ function saveSession() {
       v: 1,
       selectedTopic,
       onlyFavorites,
+      blocksOnly,
       attemptId,
       path: query.has("resume") ? originalPath : location.search,
       section: $("section").value,
@@ -52,9 +53,11 @@ function saveSession() {
       practiceIndex,
       round,
       typed: $("typed").value,
-      draft: $("draft").value,
-      attempt:
-        practiceIndex >= 0 ? attemptFor(tasks()[practiceIndex]) : undefined,
+      writing: [...attempts].map(([item, attempt]) => ({
+        polish: item.polish,
+        attempt,
+        draft: drafts.get(item),
+      })),
       title: $("lessonName").textContent,
       step:
         practiceIndex < 0 ? $("position").textContent : $("step").textContent,
@@ -64,6 +67,13 @@ function saveSession() {
 let originalPath = location.search;
 function restoreSession(x) {
   if (!x) return false;
+  blocksOnly = !!x.blocksOnly;
+  for (const row of x.writing || []) {
+    const item = exercises.find((exercise) => exercise.polish === row.polish);
+    if (!item) continue;
+    attempts.set(item, row.attempt);
+    drafts.set(item, row.draft || "");
+  }
   selectedTopic = x.selectedTopic || "";
   onlyFavorites = !!x.onlyFavorites;
   originalPath = x.path;
@@ -77,7 +87,11 @@ function restoreSession(x) {
   flipped = x.flipped;
   position = x.position;
   practiceIndex = x.practiceIndex;
-  if (practiceIndex >= 0 && tasks()[practiceIndex])
+  if (
+    typeof x.draft === "string" &&
+    practiceIndex >= 0 &&
+    tasks()[practiceIndex]
+  )
     drafts.set(tasks()[practiceIndex], x.draft);
   $("typed").value = x.typed;
   if (x.attempt && practiceIndex >= 0 && tasks()[practiceIndex])

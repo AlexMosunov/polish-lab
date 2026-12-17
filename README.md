@@ -65,3 +65,5 @@ Commit the workbook with the generated `cards.js` and `docs/dictionary.csv`. Inc
 | [library.html](library.html) and [library.js](library.js) | Dictionary search and filters. Word, phrase and sentence labels use spaces and punctuation as clues. |
 
 [Phase 1 development plan and review order](docs/phase-1.md)
+
+The original translation in column C identifies existing progress. Keep it intact. Columns D–H hold English, Russian, optional Ukrainian, a topic and an optional Polish example. For a new pair, leave C empty and provide D, E and G. The generator also updates `topics.js`. Writing tasks use column D for their topic.

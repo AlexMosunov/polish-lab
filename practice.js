@@ -2,7 +2,11 @@
 let practiceIndex = -1;
 const drafts = new Map();
 const tasks = () =>
-  exercises.filter((item) => item.section === sections[$("section").value]);
+  exercises.filter((item) =>
+    selectedTopic
+      ? item.topic === selectedTopic
+      : item.section === sections[$("section").value],
+  );
 const label = (uk, pl) => (locale === "pl" ? pl : uk);
 
 function finishWords(indices) {

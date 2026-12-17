@@ -1,52 +1,121 @@
-"""Rebuild the dictionary after editing cards.xlsx."""
+"""Rebuild the dictionary and its topic labels after editing cards.xlsx."""
 import csv
 import json
 from pathlib import Path
+
 from openpyxl import load_workbook
 
-folder = Path(__file__).parent
-book = load_workbook(folder / "cards.xlsx", read_only=True)
-rows = book.worksheets[0].values
-if tuple(next(rows))[:3] != ("Раздел", "Польский", "Перевод"):
-    raise ValueError("Проверь заголовки таблицы")
-
-cards = []
-for number, row in enumerate(rows, 2):
-    if not any(row):
-        continue
-    section, polish, translation = (str(value or "").strip() for value in row[:3])
-    if not polish or not translation:
-        raise ValueError(f"Строка {number} — нужен польский текст и перевод")
-    cards.append(dict(section=section, polish=polish, translation=translation))
-
-if not cards:
-    raise ValueError("Нет карточек")
-
-# The second sheet holds self-review exercises for each section.
-exercises = []
-if "Практика" in book.sheetnames:
-    for section, polish, russian in book["Практика"].iter_rows(min_row=2, max_col=3, values_only=True):
-        if not any((section, polish, russian)):
-            continue
-        if not all((section, polish, russian)) or not any(c["section"] == section for c in cards):
-            raise ValueError(f"Проверь задание и название раздела — {russian}")
-        exercises.append(dict(section=section, polish=polish, russian=russian))
-
-content = json.dumps(cards, ensure_ascii=False, indent=2)
-content += ";\nconst exercises = " + json.dumps(exercises, ensure_ascii=False, indent=2)
-(folder / "cards.js").write_text(
-    "// Generated from cards.xlsx by build_cards.py\nconst cards = " + content + ";\n",
-    encoding="utf-8",
+ROOT = Path(__file__).resolve().parent
+CARD_HEADERS = (
+    "Раздел", "Польский", "Перевод", "English", "Русский",
+    "Українська", "Topic", "Example (PL)",
 )
-print(f"Карточек — {len(cards)}")
+PRACTICE_HEADERS = ("Раздел", "Польский", "Русский", "Topic")
+TOPICS = {
+    "route": ("Як дістатися", "Wskazywanie drogi"),
+    "weather": ("Погода", "Pogoda"),
+    "health": ("Здоров’я", "Zdrowie"),
+    "fitness": ("Спорт і тренування", "Sport i trening"),
+    "grammar": ("Граматика", "Gramatyka"),
+    "food": ("Їжа й напої", "Jedzenie i napoje"),
+    "everyday": ("Повсякденне життя", "Życie codzienne"),
+    "travel": ("Подорожі", "Podróże"),
+    "swimming": ("Плавання", "Pływanie"),
+    "safety": ("Безпека", "Bezpieczeństwo"),
+    "nature": ("Природа і тварини", "Przyroda i zwierzęta"),
+    "work": ("Робота", "Praca"),
+    "home": ("Дім і побут", "Dom i mieszkanie"),
+    "shopping": ("Покупки", "Zakupy"),
+    "feelings": ("Почуття та рішення", "Uczucia i decyzje"),
+    "time": ("Час", "Czas"),
+    "people": ("Люди й стосунки", "Ludzie i relacje"),
+}
+NOTICE = "// Generated from cards.xlsx by build_cards.py\n"
 
-# GitHub renders CSV files as tables without Excel.
-preview = folder / "docs"
-preview.mkdir(exist_ok=True)
-with (preview / "dictionary.csv").open("w", encoding="utf-8", newline="") as output:
-    writer = csv.writer(output, lineterminator="\n")
-    writer.writerow(["Раздел", "Задание", "Польский", "Перевод"])
-    for card in cards:
-        writer.writerow([card["section"] or "Основной", "Карточка", card["polish"], card["translation"]])
-    for item in exercises:
-        writer.writerow([item["section"], "Письменный перевод", item["polish"], item["russian"]])
+
+def rows(sheet, headers):
+    values = sheet.iter_rows(max_col=len(headers), values_only=True)
+    if next(values, None) != headers:
+        raise ValueError(f"{sheet.title}: expected headers {headers}")
+    for number, row in enumerate(values, 2):
+        fields = tuple(str(v).strip() if v is not None else "" for v in row)
+        if any(fields):
+            location = f"{sheet.title}!{number}"
+            topic = fields[headers.index("Topic")]
+            if topic not in TOPICS:
+                raise ValueError(f"{location}: unknown topic {topic!r}")
+            yield location, fields
+
+
+def read_content(book):
+    cards = []
+    for location, fields in rows(book.worksheets[0], CARD_HEADERS):
+        section, polish, legacy, en, ru, uk, topic, example = fields
+        if not (polish and en and ru):
+            raise ValueError(f"{location}: missing Polish, English or Russian text")
+
+        # Existing progress keys depend on this exact string, including parentheses.
+        translation = f"{en} ({ru})"
+        if legacy and legacy != translation:
+            raise ValueError(f"{location}: column C does not match English and Russian")
+        card = dict(section=section, polish=polish, translation=translation,
+                    en=en, ru=ru, uk=uk, topic=topic)
+        if example:
+            card["example"] = example
+        cards.append(card)
+
+    if not cards:
+        raise ValueError("No flashcards found")
+    sections = {card["section"] for card in cards}
+    exercises = []
+    if "Практика" in book.sheetnames:
+        for location, fields in rows(book["Практика"], PRACTICE_HEADERS):
+            section, polish, russian, topic = fields
+            if not (section and polish and russian) or section not in sections:
+                raise ValueError(f"{location}: incomplete exercise or unknown section")
+            exercises.append(dict(section=section, polish=polish, russian=russian, topic=topic))
+    return cards, exercises
+
+
+def as_json(value):
+    return json.dumps(value, ensure_ascii=False, indent=2)
+
+
+def main(folder=ROOT):
+    book = load_workbook(folder / "cards.xlsx", read_only=True)
+    try:
+        cards, exercises = read_content(book)
+    finally:
+        book.close()
+
+    (folder / "cards.js").write_text(
+        NOTICE + f"const cards = {as_json(cards)};\nconst exercises = {as_json(exercises)};\n",
+        encoding="utf-8",
+    )
+    labels = {key: {"uk": uk, "pl": pl} for key, (uk, pl) in TOPICS.items()}
+    (folder / "topics.js").write_text(
+        "// Generated by build_cards.py\n" + f"globalThis.TopicLabels = {as_json(labels)};\n",
+        encoding="utf-8",
+    )
+
+    # Keep the original four columns at the front for readers of the old CSV.
+    preview = folder / "docs"
+    preview.mkdir(exist_ok=True)
+    with (preview / "dictionary.csv").open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(["Раздел", "Задание", "Польский", "Перевод", *CARD_HEADERS[3:]])
+        for card in cards:
+            writer.writerow([
+                card["section"] or "Основной", "Карточка", card["polish"], card["translation"],
+                card["en"], card["ru"], card["uk"], card["topic"], card.get("example", ""),
+            ])
+        for item in exercises:
+            writer.writerow([
+                item["section"], "Письменный перевод", item["polish"], item["russian"],
+                "", item["russian"], "", item["topic"], "",
+            ])
+    print(f"{len(cards)} cards and {len(exercises)} writing tasks")
+
+
+if __name__ == "__main__":
+    main()

@@ -38,6 +38,8 @@ function saveSession() {
     "resume",
     JSON.stringify({
       v: 1,
+      selectedTopic,
+      onlyFavorites,
       attemptId,
       path: query.has("resume") ? originalPath : location.search,
       section: $("section").value,
@@ -61,6 +63,8 @@ function saveSession() {
 let originalPath = location.search;
 function restoreSession(x) {
   if (!x) return false;
+  selectedTopic = x.selectedTopic || "";
+  onlyFavorites = !!x.onlyFavorites;
   originalPath = x.path;
   attemptId = x.attemptId;
   $("section").value = x.section;

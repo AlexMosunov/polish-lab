@@ -1,0 +1,23 @@
+.speech-button,
+.speech-cancel {
+  min-height: 44px;
+  margin: 4px 0;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 15px;
+}
+.speech-button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--onmint);
+}
+.speech-cancel {
+  margin-inline-start: 5px;
+  color: var(--peach);
+}
+.speech-status {
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}

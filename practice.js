@@ -2,10 +2,12 @@
 let practiceIndex = -1;
 const drafts = new Map();
 const tasks = () =>
-  exercises.filter((item) =>
-    selectedTopic
-      ? item.topic === selectedTopic
-      : item.section === sections[$("section").value],
+  exercises.filter(
+    (item) =>
+      (!blocksOnly || WordBlocks[item.polish]) &&
+      (selectedTopic
+        ? item.topic === selectedTopic
+        : item.section === sections[$("section").value]),
   );
 const attempts = new Map();
 function attemptFor(item) {
@@ -72,6 +74,7 @@ function renderPractice() {
       ? label("Завершити", "Zakończ")
       : label("Далі →", "Dalej →");
   $("return").textContent = label("До карток", "Do fiszek");
+  renderComposer(item);
   renderResult(item);
 }
 
@@ -99,7 +102,8 @@ function renderResult(item) {
   $("feedback").dataset.status = status;
   $("model").hidden = $("listen").disabled = !showModel;
   $("reveal").hidden = $("verify").hidden = !item || showModel;
-  $("verify").disabled = !$("draft").value.trim();
+  $("verify").disabled = !item || !currentAnswer(item).trim();
+  $("getHint").hidden = showModel;
   $("accept").hidden = status !== "compare";
   $("advance").disabled = !showModel || status === "compare";
 }
@@ -125,7 +129,7 @@ $("verify").onclick = () => {
   const extra = WritingTasks[item.polish];
   setResult(
     Answers.check(
-      $("draft").value,
+      currentAnswer(item),
       item.polish,
       extra?.alternatives,
       extra?.rules,

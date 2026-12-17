@@ -17,6 +17,39 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_composer(self):
+        p = self.page
+        p.goto(self.base + '?lessons')
+        p.click('.tileLink')
+        self.assertIn('1 / 10', p.inner_text('#step'))
+        p.click('#getHint')
+        self.assertEqual(p.inner_text('#clues'), 'z dworca')
+        p.click('#bank [data-id="2"]')
+        p.click('#sentence button')
+        self.assertEqual(p.locator('#bank button').count(), 8)
+        p.click('#bank [data-id="0"]')
+        p.click('#keyboardMode')
+        p.fill('#draft', 'Jak?')
+        p.click('#tileMode')
+        p.click('#todayTab')
+        p.click('#continue')
+        self.assertEqual(p.inner_text('#sentence'), 'Jak')
+        for index in range(1,8):
+            p.click(f'#bank [data-id="{index}"]')
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'correct')
+        p.click('#advance')
+        p.reload()
+        p.click('#back')
+        self.assertEqual(p.locator('#sentence button').count(), 8)
+        p.click('#keyboardMode')
+        self.assertEqual(p.input_value('#draft'), 'Jak?')
+        for width in [320,390,430]:
+            p.set_viewport_size({'width':width,'height':844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        p.goto(self.base + '?lesson=1&practice')
+        self.assertTrue(p.is_hidden('#composer'))
+
     def test_checking(self):
         p = self.page
         p.goto(self.base + '?lesson=2026-12-15&practice')

@@ -17,6 +17,30 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_checking(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        self.assertIn('station', p.inner_text('#prompt'))
+        p.fill('#draft', 'Nie wiem')
+        p.click('#verify')
+        self.assertTrue(p.is_disabled('#advance'))
+        self.assertTrue(p.is_hidden('#model'))
+        p.fill('#draft', 'Jak dojsc z dworca do przychodni, jesli chce przejsc przez park?')
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'accent')
+        p.reload()
+        self.assertTrue(p.is_enabled('#advance'))
+        p.fill('#draft', 'Czy mogę tam dojść przez park?')
+        p.click('#verify')
+        self.assertTrue(p.is_disabled('#advance'))
+        p.click('#accept')
+        p.click('#advance')
+        p.fill('#draft', 'Otwórz')
+        p.click('#lang-pl')
+        self.assertEqual(p.input_value('#draft'), 'Otwórz')
+        p.click('#reveal')
+        self.assertTrue(p.is_enabled('#advance'))
+
     def test_dictionary(self):
         p = self.page
         p.goto(self.base + 'library.html?lesson=2026-12-15')
@@ -24,13 +48,13 @@ class Browser(unittest.TestCase):
         p.select_option('#translation', 'uk')
         p.fill('#search', 'skrzyzowanie')
         self.assertEqual(p.locator('article').count(), 1)
-        self.assertEqual(p.inner_text('.meaning'), 'перехрестя')
+        self.assertEqual(p.text_content('.meaning'), 'перехрестя')
         p.click('summary')
         self.assertIn('skrzyżowaniu', p.inner_text('article details p'))
         p.click('#hideTranslation')
-        self.assertEqual(p.inner_text('.meaning'), 'Показати')
+        self.assertEqual(p.text_content('.meaning'), 'Показати')
         p.click('.show')
-        self.assertEqual(p.inner_text('.meaning'), 'перехрестя')
+        self.assertEqual(p.text_content('.meaning'), 'перехрестя')
         p.click('#hideTranslation')
         p.evaluate("""() => {
             window.lastSpeech = null;
@@ -50,7 +74,7 @@ class Browser(unittest.TestCase):
         p.select_option('#topic', 'route')
         p.select_option('#type', 'writing')
         self.assertEqual(p.locator('article').count(), 8)
-        self.assertEqual(p.locator('.meaning span').first.get_attribute('lang'), 'ru')
+        self.assertEqual(p.locator('.meaning span').first.get_attribute('lang'), 'uk')
         p.click('#lang-pl')
         self.assertEqual(p.inner_text('h1'), 'Słownik')
         for width in [320, 390, 430, 1100]:

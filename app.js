@@ -148,23 +148,16 @@ $("shuffle").onclick = () => {
   position = 0;
   showCard();
 };
-const normalizeAnswer = (text) =>
-  text
-    .normalize("NFC")
-    .toLocaleLowerCase("pl")
-    .trim()
-    .replace(/[.!?]+$/, "")
-    .replace(/\s+/g, " ");
 $("check").onclick = () => {
   const indices = filteredIndices();
   if (!indices.length) return;
   flipped = true;
   render();
-  $("message").textContent =
-    normalizeAnswer($("typed").value) ===
-    normalizeAnswer(cards[indices[position]].polish)
-      ? t("match")
-      : t("compare");
+  $("message").textContent = ["correct", "accent"].includes(
+    Answers.check($("typed").value, cards[indices[position]].polish),
+  )
+    ? t("match")
+    : t("compare");
 };
 $("typed").onkeydown = (e) => {
   if (e.key === "Enter") $("check").click();

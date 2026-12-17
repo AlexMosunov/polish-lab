@@ -1,0 +1,27 @@
+const query = new URLSearchParams(location.search);
+const screenName = query.has("lessons")
+  ? "catalog"
+  : ["lesson", "main", "review"].some((key) => query.has(key))
+    ? "study"
+    : "home";
+document.getElementById(screenName).hidden = false;
+document
+  .getElementById(screenName === "home" ? "todayTab" : "lessonsTab")
+  .setAttribute("aria-current", "page");
+function translatePage() {
+  document
+    .querySelectorAll("[data-uk][data-pl]")
+    .forEach((el) => (el.textContent = el.dataset[locale]));
+  $("settingsButton").setAttribute(
+    "aria-label",
+    label("Налаштування", "Ustawienia"),
+  );
+}
+const themeSelector = document.getElementById("theme");
+themeSelector.value = document.documentElement.dataset.theme;
+themeSelector.onchange = () => {
+  document.documentElement.dataset.theme = themeSelector.value;
+  preferences.write("theme", themeSelector.value);
+};
+document.getElementById("settingsButton").onclick = () =>
+  document.getElementById("settings").showModal();

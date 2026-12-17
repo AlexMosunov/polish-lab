@@ -17,6 +17,44 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_collection(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        for _ in range(3):
+            p.fill('#draft', p.text_content('#model'))
+            p.click('#verify')
+            p.click('#advance')
+        p.click('#back')
+        p.click('#advance')
+        p.click('#getHint')
+        p.fill('#draft', p.text_content('#model'))
+        p.click('#verify')
+        p.click('#advance')
+        p.fill('#draft', 'PRIVATE DRAFT')
+        self.assertNotIn('PRIVATE DRAFT', p.evaluate('JSON.stringify(backup())'))
+        p.click('#todayTab')
+        p.click('.rw-collection summary')
+        self.assertEqual(p.locator('.rw-stamps li[data-earned=true]').count(), 1)
+        self.assertEqual(p.locator('.rw-outcome b').all_text_contents(), ['0','1'])
+        self.assertEqual(p.locator('.rw-week li').count(), 7)
+        self.assertEqual(p.evaluate('Rewards.read().events.length'), 4)
+        p.click('#settingsButton')
+        with p.expect_download() as download:
+            p.click('#export')
+        p.on('dialog', lambda d: d.accept())
+        p.evaluate('Rewards.restore(null)')
+        with p.expect_navigation(wait_until='load'):
+            p.set_input_files('#file', download.value.path())
+        p.wait_for_function('Rewards.read().events.length === 4')
+        self.assertEqual(p.evaluate('Rewards.stats().unique'), 3)
+        p.wait_for_selector('#settings',state='hidden')
+        p.click('#settingsButton')
+        with p.expect_navigation(wait_until='load'):
+            p.set_input_files('#file', {'name':'old.json','mimeType':'application/json',
+            'buffer':b'{"days":{"2021-01-01":1},"cards":{}}'})
+        p.wait_for_function('Rewards.read().events.length === 0')
+        p.wait_for_function("state.days['2021-01-01'] === 1")
+
     def test_microphone(self):
         p = self.page
         p.add_init_script("""window.SpeechRecognition = class {
@@ -251,7 +289,8 @@ class Browser(unittest.TestCase):
         p.click('#bad')
         p.click('#settingsButton')
         p.on('dialog', lambda dialog: dialog.accept())
-        p.set_input_files('#file', download.value.path())
+        with p.expect_navigation(wait_until='load'):
+            p.set_input_files('#file', download.value.path())
         p.wait_for_function("document.getElementById('today').textContent==='21'")
 
     def test_last_card(self):

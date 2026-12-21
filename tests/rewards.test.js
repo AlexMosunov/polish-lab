@@ -139,3 +139,20 @@ test("no draft is persisted and storage failures do not break a session", () => 
   assert.deepEqual(rewards.stats().latest, example);
   assert.equal(rewards.record(example), false);
 });
+
+test("failed imports preserve both stored rewards and unsaved session events", () => {
+  rewards.record(example);
+  const write = localStorage.setItem;
+  localStorage.setItem = () => {
+    throw new Error("quota exceeded");
+  };
+  assert.equal(rewards.restore({ version: 1, events: [] }), false);
+  assert.deepEqual(rewards.read().events, [example]);
+  const recent = { ...example, id: "second" };
+  rewards.record(recent);
+  assert.equal(rewards.restore(null), false);
+  assert.deepEqual(rewards.read().events, [example, recent]);
+  localStorage.setItem = write;
+  assert.equal(rewards.restore(null), true);
+  assert.deepEqual(rewards.read().events, []);
+});

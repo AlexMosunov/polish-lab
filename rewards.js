@@ -59,20 +59,22 @@ globalThis.Rewards = (() => {
     return { id, day, kind, independent, assisted, keys, ending };
   }
 
-  function save(data) {
+  function save(data, keepInMemory) {
     const json = JSON.stringify(data);
     try {
       localStorage.setItem(storageKey, json);
       pending = null;
+      return true;
     } catch {
-      pending = json;
+      // Only a new activity may stay in memory. An import must survive a reload.
+      if (keepInMemory) pending = json;
+      return false;
     }
   }
 
   function restore(data) {
     if (!valid(data)) return false;
-    save({ version: 1, events: data?.events.map(fields) ?? [] });
-    return true;
+    return save({ version: 1, events: data?.events.map(fields) ?? [] }, false);
   }
 
   function record(event) {
@@ -80,7 +82,7 @@ globalThis.Rewards = (() => {
     const data = read();
     if (data.events.some((item) => item.id === event.id)) return false;
     data.events.push(fields(event));
-    save(data);
+    save(data, true);
     return true;
   }
 

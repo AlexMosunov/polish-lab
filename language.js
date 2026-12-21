@@ -36,6 +36,10 @@ const messages = {
     "* Засвоєно після трьох успішних повторень поспіль. Прогрес зберігається в браузері. Експортуй резервну копію. Озвучення залежить від голосів на пристрої. Інтервали повторення — 1, 3, 7, 14 і 30 днів.",
     "* Opanowane: 3 poprawne powtórki z rzędu. Postępy są zapisywane w przeglądarce. Wyeksportuj kopię zapasową. Wymowa zależy od głosów dostępnych na urządzeniu. Odstępy: 1, 3, 7, 14 i 30 dni.",
   ],
+  importStorage: [
+    "Не вдалося зберегти імпорт. Перевір вільне місце й повтори спробу.",
+    "Nie udało się zapisać importu. Sprawdź wolne miejsce i spróbuj ponownie.",
+  ],
   storage: [
     "Сховище недоступне. Експортуй прогрес.",
     "Pamięć lokalna jest niedostępna. Wyeksportuj postępy.",

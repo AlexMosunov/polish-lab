@@ -17,6 +17,53 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_import_quota(self):
+        p = self.page
+        p.goto(self.base + "?lesson=1&practice")
+        p.fill("#draft", "Mój tekst")
+        p.evaluate("""() => {
+            localStorage.setItem("polish-lab-v2", JSON.stringify(state));
+            Rewards.record({id:"prior",day:"2026-03-29",kind:"writing",
+                independent:1,assisted:0,keys:["Zanosi się na burzę."]});
+            const write = Storage.prototype.setItem;
+            Storage.prototype.setItem = function(key, value) {
+                if (key === "polish-lab-rewards-v1") {
+                    throw new DOMException("Storage full", "QuotaExceededError");
+                }
+                write.call(this, key, value);
+            };
+        }""")
+        before = p.evaluate("Object.entries(localStorage).sort()")
+        dialogs = []
+
+        def accept(dialog):
+            dialogs.append(dialog.type)
+            dialog.accept()
+
+        p.on("dialog", accept)
+        p.click("#settingsButton")
+        file = {
+            "name": "progress.json",
+            "mimeType": "application/json",
+            "buffer": b'{"days":{"2021-01-01":2},"cards":{},"settings":{"theme":"dark"},"favorites":["x"],"rewards":{"version":1,"events":[]}}',
+        }
+        p.set_input_files("#file", file)
+        p.wait_for_function("document.querySelector('#file').files.length === 0")
+        self.assertEqual(dialogs, ["confirm", "alert"])
+        self.assertTrue(p.is_visible("#settings"))
+        self.assertEqual(p.input_value("#draft"), "Mój tekst")
+        self.assertEqual(p.evaluate("Object.entries(localStorage).sort()"), before)
+        self.assertEqual(p.evaluate("backup().rewards.events[0].id"), "prior")
+        self.assertEqual(p.evaluate("backup().days"), {})
+        p.reload()
+        self.assertEqual(p.input_value("#draft"), "Mój tekst")
+        p.click("#settingsButton")
+        with p.expect_navigation(wait_until="load"):
+            p.set_input_files("#file", file)
+        self.assertEqual(p.evaluate("Rewards.read().events.length"), 0)
+        self.assertEqual(p.evaluate("state.days['2021-01-01']"), 2)
+        self.assertEqual(p.get_attribute("html", "data-theme"), "dark")
+
     def test_collection(self):
         p = self.page
         p.goto(self.base + '?lesson=2026-12-15&practice')

@@ -47,6 +47,38 @@ function backup() {
     rewards: Rewards.read(),
   };
 }
+// localStorage has no transaction across keys. Undo earlier writes in reverse
+// order on failure. Leave the live lesson and any in-memory rewards untouched.
+function restoreBackup(x) {
+  const previous = [];
+  function replace(name, value) {
+    const old = localStorage.getItem(name);
+    if (value === null) localStorage.removeItem(name);
+    else localStorage.setItem(name, value);
+    previous.push([name, old]);
+  }
+  try {
+    replace("polish-lab-resume", null);
+    replace(key, JSON.stringify({ cards: x.cards, days: x.days }));
+    for (const [name, value] of Object.entries(x.settings || {}))
+      replace("polish-lab-" + name, value);
+    if (x.favorites)
+      replace("polish-lab-favorites", JSON.stringify(x.favorites));
+    // Keep this last. A failed restore leaves the previous rewards intact.
+    if (Rewards.restore(x.rewards)) return true;
+  } catch {
+    // The browser may reject any write, even when replacing a smaller backup.
+  }
+  for (const [name, value] of previous.reverse()) {
+    try {
+      if (value === null) localStorage.removeItem(name);
+      else localStorage.setItem(name, value);
+    } catch {
+      // Continue restoring other keys if the browser blocks storage entirely.
+    }
+  }
+  return false;
+}
 $("export").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
@@ -76,19 +108,11 @@ $("file").onchange = async () => {
     )
       throw Error();
     if (!confirm(t("replace"))) return;
-    const previous = state;
-    state = { cards: x.cards, days: x.days };
-    if (!save()) {
-      state = previous;
-      alert(t("storage"));
+    if (!restoreBackup(x)) {
+      $("notice").textContent = t("importStorage");
+      alert(t("importStorage"));
       return;
     }
-    for (const [k, v] of Object.entries(x.settings || {}))
-      preferences.write(k, v);
-    if (x.favorites)
-      preferences.write("favorites", JSON.stringify(x.favorites));
-    Rewards.restore(x.rewards);
-    preferences.write("resume", "");
     location.replace("index.html");
   } catch {
     alert(t("invalid"));

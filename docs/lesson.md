@@ -1,36 +1,38 @@
-# Practice everyday Polish with flashcards and sentences
+# A first trip with Pik
 
-**15.12 · Маршрут, погода й здоров’я** adds 67 flashcards and 26 writing tasks about directions, weather, health and exercise. Seven short examples cover all singular cases of *doktor*. [View the lesson on mobile](screenshots/december.png).
+The app works in one browser profile. Try a short story in either interface language. Allow about five minutes. There is no countdown.
 
-**На щодень** (Everyday Polish) combines 78 flashcards with 20 short translation tasks. You can learn the words first or go straight to writing.
-The trainer now defaults to Ukrainian (UA). You can switch to Polish (PL). The dictionary controls are in Ukrainian. The learning material and saved progress keys are unchanged.
-
-## How to try the lesson
-
-1. Tap **Слова й фрази** under **На щодень**. Keep **Усі картки** (All cards) selected. Tap a card to reveal its translation. Choose **Знаю** (I know it), **Повторити** (Review again) or the right arrow to skip it.
-2. Rate card 78 or tap the right arrow on that card. The first Russian sentence opens automatically. To skip the cards, tap **Одразу до перекладу**.
-3. Type your own Polish translation. Tap **Показати відповідь** (Show answer). Your text stays on screen as you compare it with the example. Both versions in the screenshots below express the same idea. The app gives no score.
-4. Tap **Polski** to hear the example if your device has a Polish voice. Tap **Далі** (Next) to continue. You can go back to earlier drafts until you leave or reload the page.
-5. After sentence 20, tap **Завершити** (Finish). Use **До карток** to start the cards again.
-
-## Mobile screenshots
-
-Captured in Chromium at a width of 390 pixels. Tap an image to see it at full size.
-
-| Review a card | Write in Polish |
+| Today | The first decision |
 | --- | --- |
-| [![Card 33 with its translation and the second progress bar](screenshots/cards.png)](screenshots/cards.png) | [![A draft translation before revealing the example](screenshots/write.png)](screenshots/write.png) |
+| [![Start a trip or practice flashcards](reviews/home.png)](reviews/home.png) | [![Pick a turn on the street map](reviews/i.png)](reviews/i.png) |
 
-| Compare two answers | Browse the dictionary |
+1. On **Сьогодні** tap **Почати · 5 хв**. Turn over two warm-up cards and rate them. **До історії** skips the remaining cards.
+2. Read or play Pik’s directions. Pick a turn on the map. A wrong turn has a surprise. Try again without losing a life.
+3. Build the weather report by tapping the tiles. Tap a chosen piece to return it. Decide whether to wait inside the bakery or take tram 15.
+4. Type or dictate a Polish sentence to the doctor. Edit before checking. Ask for help if needed. Collect the postcard and open the collection to see your progress.
+5. On another trip try the longer versions. The ten-minute route adds grammar and the fifteen-minute route also practices free writing. The duration is a guide.
+
+| In the bakery | A postcard |
 | --- | --- |
-| [![The draft stays visible above a sample answer](screenshots/compare.png)](screenshots/compare.png) | [![The dictionary lists all 98 items from the new lesson](screenshots/dictionary.png)](screenshots/dictionary.png) |
+| [![Choose between the bakery and the tram](reviews/choice.png)](reviews/choice.png) | [![The tram ending with a personal score](reviews/ending.png)](reviews/ending.png) |
 
-## What counts toward the daily goal?
+## Study outside the story
 
-Each flashcard rating adds one to the daily total. Skipping a card and writing a sentence leave it unchanged. At 20 ratings the bar fills and the goal badge appears. At 21 the bar shows 1 of 20 in round two. The badge stays visible for the rest of the day. Progress is saved in the same browser as before.
+Open **Уроки** to browse by date or topic. The first lesson has 78 cards and 20 sentences. The December lesson has 67 cards and 26 sentences. Keep the whole deck selected to automatically start writing after the last card. The lesson page also has shortcuts for each available exercise type.
 
-## Where to find the content and code
+| Dictionary | Writing | Tile practice |
+| --- | --- | --- |
+| [![Ukrainian dictionary](reviews/d.png)](reviews/d.png) | [![An accepted answer without accents](reviews/e.png)](reviews/e.png) | [![Arrange the chunks](reviews/f.png)](reviews/f.png) |
 
-- [Read the dictionary on GitHub](dictionary.csv) or [download the Excel workbook](../cards.xlsx). There are 627 cards and 46 writing tasks across both lessons and the original deck. In the app, **Увесь словник** lets you search in Polish, Russian or English.
-- Edit the workbook and run `python build_cards.py` with `openpyxl` installed. This updates both the website data and the CSV table. The website itself needs no Python server or database.
-- [app.js](../app.js) runs the cards and daily bar. [practice.js](../practice.js) runs the writing tasks. [progress.js](../progress.js) saves results. The [layout](../index.html), [styles](../styles.css), [translations](../language.js) and [dictionary search](../library.js) are in separate files.
+- Search for **skrzyzowanie** to find **skrzyżowanie**. Switch translation languages, hide answers or star an entry. Open the dictionary during a lesson to browse that material. The return link restores your draft.
+- Use **Перевірити** to check your translation. **Показати відповідь** reveals a model. Other translations can be valid. Compare them yourself and decide whether the meaning matches.
+- The [review workbook](../cards.xlsx) and [CSV preview](dictionary.csv) contain all source cards and sentences. The extra prompts and alternatives for December live in [tasks.js](../tasks.js).
+- Current drafts stay on this device. The settings menu can remove unfinished sessions while keeping completed reviews. Back up your progress there before switching devices.
+
+## What counts
+
+A rating increments the daily total. After 20 ratings the bar is full. Rating 21 starts the next bar at 1 of 20. Skipping and writing leave the daily card count unchanged. Story progress and stamps are separate.
+
+A finished story earns a stamp. Three different unaided translations or three unaided scenes earn the kite. Recall the same phrase independently the next day to earn the sunrise. Earlier stamps stay in the collection when you miss a day.
+
+Screenshots use Chromium at a width of 390 CSS pixels. Device keyboards, system voices and microphone support vary.

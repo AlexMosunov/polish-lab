@@ -16,3 +16,14 @@ test("retry once after two other cards without extending a round", () => {
   Planner.retry(indices, 3);
   assert.deepEqual(indices, [1, 2, 3, 1, 4, 5, 6]);
 });
+test("overdue reviews take priority over difficult cards and new words", () => {
+  const keys = ["new", "hard", "earliest", "later"];
+  const records = {
+    earliest: { due: 40 },
+    hard: { due: 200, hard: true },
+    later: { due: 300 },
+  };
+  assert.deepEqual(Planner.queue(keys, records, 4, 50).indices, [2, 1, 0, 3]);
+  assert.deepEqual(Planner.queue([], {}, 5, 50).indices, []);
+  assert.deepEqual(Planner.queue(keys, {}, 2, 50, null).indices, [0, 1]);
+});

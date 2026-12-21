@@ -100,8 +100,6 @@ button svg {
 }
 article {
   padding: 14px 12px 4px;
-  content-visibility: auto;
-  contain-intrinsic-height: auto 100px;
 }
 article:last-child {
   border-bottom: none;

@@ -3,6 +3,7 @@ globalThis.Planner = {
   queue(keys, records, size, now, random = Math.random) {
     const seen = new Set(),
       due = [],
+      difficult = [],
       fresh = [],
       later = [];
     keys.forEach((key, index) => {
@@ -11,19 +12,21 @@ globalThis.Planner = {
       const entry = records[key];
       if (!entry) fresh.push(index);
       else if (entry.due <= now) due.push(index);
+      else if (entry.hard) difficult.push(index);
       else later.push(index);
     });
     const deadline = (i) => records[keys[i]].due;
     due.sort((a, b) => deadline(a) - deadline(b));
+    difficult.sort((a, b) => deadline(a) - deadline(b));
     later.sort((a, b) => deadline(a) - deadline(b));
-    for (let i = fresh.length - 1; i > 0; i--) {
+    for (let i = fresh.length - 1; random && i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
     }
     return {
       due: due.length,
       fresh: fresh.length,
-      indices: [...due, ...fresh, ...later].slice(0, size),
+      indices: [...due, ...difficult, ...fresh, ...later].slice(0, size),
     };
   },
   retry(indices, pos) {

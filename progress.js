@@ -33,6 +33,7 @@ function save() {
 const choices = {
   language: ["uk", "pl"],
   translation: ["en", "uk", "ru"],
+  character: ["show", "hide"],
   theme: ["system", "light", "dark"],
 };
 function backup() {
@@ -59,6 +60,7 @@ function restoreBackup(x) {
   }
   try {
     replace("polish-lab-resume", null);
+    replace("polish-lab-journey", null);
     replace(key, JSON.stringify({ cards: x.cards, days: x.days }));
     for (const [name, value] of Object.entries(x.settings || {}))
       replace("polish-lab-" + name, value);

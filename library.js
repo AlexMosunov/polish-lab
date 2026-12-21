@@ -182,15 +182,24 @@ function renderEntry(item) {
   return row;
 }
 
+// Shared progress keys are starred once. Keep both copies in regular lesson lists.
+function savedItems(items) {
+  const unique = new Map();
+  for (const item of items) {
+    if (!favorites.has(item.key)) continue;
+    if (!unique.has(item.key) || item.uk) unique.set(item.key, item);
+  }
+  return [...unique.values()];
+}
+
 function updateFavorites() {
-  const count = entries.filter(
-    (item) => favorites.has(item.key) && !item.russian,
-  ).length;
-  $("savedCount").textContent = favorites.size;
+  const saved = savedItems(entries);
+  const count = saved.filter((item) => !item.russian).length;
+  $("savedCount").textContent = saved.length;
   $("favorites").setAttribute("aria-pressed", String(favoritesOnly));
   iconLabel(
     $("favorites"),
-    label("Лише обране", "Tylko ulubione") + " · " + favorites.size,
+    label("Лише обране", "Tylko ulubione") + " · " + saved.length,
   );
   $("studyFavorites").hidden = !count;
   $("studyFavorites").textContent =
@@ -202,14 +211,14 @@ function render() {
   const section = $("section").value;
   const topic = $("topic").value;
   const type = $("type").value;
-  const found = entries.filter(
+  const matching = entries.filter(
     (item) =>
-      (!favoritesOnly || favorites.has(item.key)) &&
       (section === "*" || section === (item.section || "main")) &&
       (topic === "*" || topic === item.topic) &&
       (type === "*" || type === item.type) &&
       item.terms.includes(query),
   );
+  const found = favoritesOnly ? savedItems(matching) : matching;
   $("reset").hidden =
     !query &&
     !favoritesOnly &&
@@ -301,7 +310,9 @@ function loadPreferences() {
   locale = preferences.read("language", "uk") === "pl" ? "pl" : "uk";
   document.documentElement.dataset.theme = preferences.read("theme", "system");
   favorites = readFavorites();
-  $("resume").hidden = !preferences.read("resume");
+  const story = new URLSearchParams(location.search).has("story");
+  $("resume").hidden = !preferences.read(story ? "journey" : "resume");
+  $("resume").href = story ? "index.html?story=resume" : "index.html?resume";
   const savedTranslation = preferences.read("translation", "en");
   $("translation").value = ["en", "uk", "ru"].includes(savedTranslation)
     ? savedTranslation

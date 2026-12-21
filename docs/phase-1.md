@@ -39,3 +39,10 @@ After one week, compare time to start, short session duration, independent recal
 ## Later work
 
 Keep the exercise data portable for Swift Codable and the comparison examples reusable for XCTest. Defer permanent ID migration, accounts, shared backend, fully offline sync, administration, AI conversation, pronunciation grading and the native SwiftUI client.
+
+## Phone acceptance after review
+
+1. Export an existing profile. Try the five-minute trip, tap a wrong turn, return through the dictionary and complete the trip without sound.
+2. On each iPhone, dictate ten of the same Polish phrases. Check the draft after switching apps and coming back. Test denial and cancellation. Treat the microphone as experimental until at least eight of ten phrases on each phone need only light editing and no drafts disappear.
+3. Try a second trip in dark mode with larger text and reduced motion. Check the vocative in the longer route. Verify that opening the postcard twice keeps a single completion.
+4. Restore the backup. Check prior card intervals, favorites, settings and the weekly summary. Local drafts stay outside the file.

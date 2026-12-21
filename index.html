@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="speech.css" />
     <link rel="stylesheet" href="rewards.css" />
+    <link rel="stylesheet" href="story.css" />
   </head>
   <body>
     <main>
@@ -40,9 +41,57 @@
         <small id="tagline"></small>
         <h1 data-uk="Сьогодні" data-pl="Dzisiaj"></h1>
         <a id="continue" class="action" href="?resume" hidden></a>
+        <section class="adventure" id="adventure">
+          <div class="cover">
+            <div>
+              <small
+                data-uk="Пригода з Піком"
+                data-pl="Przygoda z Pikiem"
+              ></small>
+              <h2
+                data-uk="До лікаря перед грозою"
+                data-pl="Do lekarza przed burzą"
+              ></h2>
+            </div>
+            <div id="sparrow" aria-hidden="true"></div>
+          </div>
+          <a
+            class="action good"
+            id="storyResume"
+            href="?story=resume"
+            hidden
+          ></a>
+          <div class="row" id="storyTimes">
+            <a
+              href="?story=5"
+              class="action good"
+              data-uk="Почати · 5 хв"
+              data-pl="Zacznij · 5 min"
+            ></a>
+            <a
+              href="?story=10"
+              class="action"
+              data-uk="10 хв"
+              data-pl="10 min"
+            ></a>
+            <a
+              href="?story=15"
+              class="action"
+              data-uk="15 хв"
+              data-pl="15 min"
+            ></a>
+          </div>
+          <a
+            id="postcard"
+            hidden
+            href="?story=resume"
+            data-uk="Моя листівка →"
+            data-pl="Moja pocztówka →"
+          ></a>
+        </section>
         <div class="hero">
           <small id="newCount"></small>
-          <h2 data-uk="Скільки маєш часу?" data-pl="Ile masz czasu?"></h2>
+          <h2 data-uk="Тренування з картками" data-pl="Trening z fiszkami"></h2>
           <div class="row durations">
             <a
               href="?daily=5"
@@ -112,6 +161,62 @@
           ></a>
         </div>
       </section>
+      <section id="journey" hidden>
+        <a
+          class="breadcrumb"
+          href="index.html"
+          data-uk="← Сьогодні"
+          data-pl="← Dzisiaj"
+        ></a>
+        <div id="warmup" hidden>
+          <h2 data-uk="Перед пригодою" data-pl="Przed przygodą"></h2>
+          <small id="warmStep"></small>
+          <button id="warmCard">
+            <strong id="warmWord" lang="pl"></strong>
+            <span id="warmAnswer"></span>
+          </button>
+          <div class="row">
+            <button
+              id="warmBad"
+              class="bad"
+              data-uk="Повторити"
+              data-pl="Powtórz"
+            ></button>
+            <button
+              id="warmGood"
+              class="good"
+              data-uk="Знаю ✓"
+              data-pl="Umiem ✓"
+            ></button>
+          </div>
+          <div class="row">
+            <button id="warmSpeak">🔊 Polski</button>
+            <button
+              id="skipWarm"
+              data-uk="До історії →"
+              data-pl="Do historii →"
+            ></button>
+          </div>
+        </div>
+        <div id="scenes"></div>
+        <div id="storyEnd" hidden>
+          <div class="row">
+            <a
+              class="action"
+              id="replay"
+              data-uk="Ще раз"
+              data-pl="Jeszcze raz"
+            ></a>
+            <a
+              class="action good"
+              href="?lessons"
+              data-uk="Інші уроки →"
+              data-pl="Inne lekcje →"
+            ></a>
+          </div>
+          <div id="storyCollection"></div>
+        </div>
+      </section>
       <section id="study" hidden>
         <a
           href="?lessons"
@@ -171,6 +276,7 @@
                 ></button>
               </div>
               <div id="bank" lang="pl"></div>
+              <button type="button" id="restartTiles"></button>
             </div>
           </div>
           <textarea
@@ -267,6 +373,21 @@
             ></option></select
         ></label>
         <label
+          ><span data-uk="Персонаж" data-pl="Postać"></span>
+          <select id="character">
+            <option
+              value="show"
+              data-uk="Показувати Піка"
+              data-pl="Pokaż Pika"
+            ></option>
+            <option
+              value="hide"
+              data-uk="Сховати Піка"
+              data-pl="Ukryj Pika"
+            ></option>
+          </select>
+        </label>
+        <label
           ><span data-uk="Мова перекладу" data-pl="Język tłumaczenia"></span>
           <select id="translation">
             <option value="en">English</option>
@@ -284,6 +405,12 @@
             hidden
           />
         </div>
+        <button
+          id="clearDrafts"
+          class="bad"
+          data-uk="Видалити чернетки"
+          data-pl="Usuń wersje robocze"
+        ></button>
         <footer id="foot"></footer>
       </dialog>
       <nav class="dock">
@@ -323,6 +450,8 @@
     <script src="resume.js"></script>
     <script src="topics.js"></script>
     <script src="catalog.js"></script>
+    <script src="story.js"></script>
+    <script src="journey.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

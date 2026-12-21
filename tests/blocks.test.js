@@ -40,3 +40,11 @@ test("identical text can be selected twice using different positions, then remov
   assert.deepEqual(shuffle([]), []);
   assert.deepEqual(shuffle(["raz"]), [0]);
 });
+
+test("individual words keep punctuation and retain each original answer", () => {
+  for (const [text, { blocks, words }] of Object.entries(WordBlocks)) {
+    assert.ok(words.length > blocks.length);
+    assert.ok(words.every(word => word && !/\s/.test(word)));
+    assert.equal(assemble(words, words.map((_, i) => i)), text);
+  }
+});

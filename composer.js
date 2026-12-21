@@ -7,16 +7,21 @@ function composition(item) {
   if (!attempt.composer)
     attempt.composer = {
       tiles: blocksOnly,
+      words: false,
       order: BlockBuilder.shuffle(data.blocks),
       selected: [],
       hints: 0,
     };
   return attempt.composer;
 }
+function activeTiles(item, state) {
+  const task = WordBlocks[item.polish];
+  return state.words ? task.words : task.blocks;
+}
 function currentAnswer(item) {
   const state = composition(item);
   return state?.tiles
-    ? BlockBuilder.assemble(WordBlocks[item.polish].blocks, state.selected)
+    ? BlockBuilder.assemble(activeTiles(item, state), state.selected)
     : $("draft").value;
 }
 function renderComposer(item) {
@@ -24,7 +29,11 @@ function renderComposer(item) {
   $("composer").hidden = !state;
   $("draft").hidden = !item || !!state?.tiles;
   if (!state) return;
-  const { blocks, hints } = WordBlocks[item.polish];
+  const { hints } = WordBlocks[item.polish];
+  const blocks = activeTiles(item, state);
+  $("restartTiles").textContent = state.words
+    ? label("Почати заново з фраз", "Ułóż od nowa z fraz")
+    : label("Почати заново зі слів", "Ułóż od nowa ze słów");
   if (state.tiles) attemptFor(item).assisted = true;
   $("keyboardMode").setAttribute("aria-pressed", String(!state.tiles));
   $("tileMode").setAttribute("aria-pressed", String(state.tiles));
@@ -70,6 +79,15 @@ function setMode(tiles) {
 }
 $("keyboardMode").onclick = () => setMode(false);
 $("tileMode").onclick = () => setMode(true);
+$("restartTiles").onclick = () => {
+  const item = tasks()[practiceIndex];
+  const state = composition(item);
+  // Positions are specific to a layout. Keep the draft and hints for this task.
+  state.words = !state.words;
+  state.selected = [];
+  state.order = BlockBuilder.shuffle(activeTiles(item, state));
+  refreshComposer(item);
+};
 $("clearBoard").onclick = () => {
   const item = tasks()[practiceIndex];
   composition(item).selected = [];

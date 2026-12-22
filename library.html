@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="uk">
   <head>
+    <script src="theme.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Словник · Polish Lab</title>
@@ -9,7 +10,8 @@
   <body>
     <main>
       <nav>
-        <a href="./">← Тренажер</a><a href="cards.xlsx">Завантажити Excel</a>
+        <a href="index.html">← Тренажер</a
+        ><a href="cards.xlsx">Завантажити Excel</a>
       </nav>
       <h1>Словник</h1>
       <select id="section" aria-label="Розділ">
@@ -24,7 +26,11 @@
           <option>Письмовий переклад</option>
         </select>
       </div>
-      <input type="search" id="search" placeholder="Пошук за словом або фразою" />
+      <input
+        type="search"
+        id="search"
+        placeholder="Пошук за словом або фразою"
+      />
       <p id="count" aria-live="polite"></p>
       <div id="results"></div>
     </main>

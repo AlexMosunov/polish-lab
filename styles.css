@@ -419,3 +419,11 @@ article p {
     scroll-behavior: auto !important;
   }
 }
+.durations a {
+  min-height: 54px;
+  font-size: 17px;
+}
+#continue {
+  background: var(--raised);
+  border-color: var(--mint);
+}

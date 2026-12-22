@@ -11,7 +11,7 @@ const save = () => {
   try {
     localStorage.setItem(key, JSON.stringify(state));
   } catch {
-    $("message").textContent = t("storage");
+    $("notice").textContent = t("storage");
   }
 };
 $("export").onclick = () => {
@@ -47,8 +47,8 @@ $("file").onchange = async () => {
     if (confirm(t("replace"))) {
       state = x;
       save();
-      position = 0;
-      showCard();
+      preferences.write("resume", "");
+      location.replace("index.html");
     }
   } catch {
     alert(t("invalid"));

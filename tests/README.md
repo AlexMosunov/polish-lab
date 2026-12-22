@@ -1,0 +1,11 @@
+# Run regression checks
+
+Run these commands from the repository root with Python 3.10+.
+
+```sh
+python -m pip install playwright openpyxl
+python -m playwright install chromium
+python tests/browser.py
+```
+
+The test server listens on an ephemeral loopback port. Each test has a clean browser profile. A system Chromium is preferred when installed. To use WebKit, install it with Playwright and run with ENGINE=webkit.

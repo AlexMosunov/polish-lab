@@ -17,6 +17,60 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_dictionary(self):
+        p = self.page
+        p.goto(self.base + 'library.html?lesson=2026-12-15')
+        self.assertEqual(p.locator('article').count(), 93)
+        p.select_option('#translation', 'uk')
+        p.fill('#search', 'skrzyzowanie')
+        self.assertEqual(p.locator('article').count(), 1)
+        self.assertEqual(p.inner_text('.meaning'), 'перехрестя')
+        p.click('summary')
+        self.assertIn('skrzyżowaniu', p.inner_text('article details p'))
+        p.click('#hideTranslation')
+        self.assertEqual(p.inner_text('.meaning'), 'Показати')
+        p.click('.show')
+        self.assertEqual(p.inner_text('.meaning'), 'перехрестя')
+        p.click('#hideTranslation')
+        p.evaluate("""() => {
+            window.lastSpeech = null;
+            window.speechSynthesis.speak = u => { window.lastSpeech = [u.text, u.lang]; };
+        }""")
+        p.click('.speak')
+        self.assertEqual(p.evaluate('window.lastSpeech'), ['skrzyżowanie', 'pl-PL'])
+        p.click('.favorite')
+        p.reload()
+        self.assertEqual(p.input_value('#translation'), 'uk')
+        p.click('#favorites')
+        self.assertEqual(p.locator('article').count(), 1)
+        self.assertEqual(p.get_attribute('#studyFavorites', 'href'), 'index.html?favorites')
+        p.click('#reset')
+        self.assertEqual(p.locator('article').count(), 673)
+        self.assertTrue(p.locator('article .fallback').first.is_visible())
+        p.select_option('#topic', 'route')
+        p.select_option('#type', 'writing')
+        self.assertEqual(p.locator('article').count(), 8)
+        self.assertEqual(p.locator('.meaning span').first.get_attribute('lang'), 'ru')
+        p.click('#lang-pl')
+        self.assertEqual(p.inner_text('h1'), 'Słownik')
+        for width in [320, 390, 430, 1100]:
+            p.set_viewport_size({'width':width, 'height':844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        p.goto(self.base + 'library.html?lesson=1')
+        self.assertEqual(p.locator('article').count(), 98)
+    def test_scoped_navigation(self):
+        p = self.page
+        p.goto(self.base + '?lessons')
+        p.click('#topicTab')
+        p.click('a[href="?topic=weather"]')
+        self.assertIn('Погода', p.inner_text('#lessonName'))
+        p.click('#practiceLink')
+        p.fill('#draft','Zanosi')
+        p.click('#library')
+        self.assertEqual(p.input_value('#topic'), 'weather')
+        p.click('#resume')
+        self.assertEqual(p.input_value('#draft'), 'Zanosi')
+
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticHandler, directory=ROOT))

@@ -1,41 +1,142 @@
 <!doctype html>
 <html lang="uk">
   <head>
-    <script src="theme.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Словник · Polish Lab</title>
+    <link rel="icon" href="mark.svg" />
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="library.css" />
   </head>
   <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3.1 6.4 7 1-5.1 5 .9 7-5.9-3.3-6.2 3.3 1.1-7-5-5 7-1z" />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path
+          d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"
+        />
+      </symbol>
+    </svg>
     <main>
-      <nav>
-        <a href="index.html">← Тренажер</a
-        ><a href="cards.xlsx">Завантажити Excel</a>
-      </nav>
-      <h1>Словник</h1>
-      <select id="section" aria-label="Розділ">
-        <option value="*">Усі розділи</option>
-      </select>
-      <div class="row">
-        <select id="type" aria-label="Тип">
-          <option value="">Усі матеріали</option>
-          <option>Слова</option>
-          <option>Фрази</option>
-          <option>Речення</option>
-          <option>Письмовий переклад</option>
-        </select>
+      <header class="topbar">
+        <a class="brand" href="index.html"
+          ><img src="mark.svg" width="38" alt="" /> Polish Lab</a
+        >
+        <div class="language">
+          <button id="lang-uk" lang="uk">UA</button
+          ><button id="lang-pl" lang="pl">PL</button>
+        </div>
+      </header>
+      <p id="notice" role="status"></p>
+      <a
+        class="breadcrumb"
+        id="resume"
+        href="index.html?resume"
+        hidden
+        data-uk="← Продовжити заняття"
+        data-pl="← Wróć do ćwiczenia"
+      ></a>
+      <div class="series">
+        <h1 data-uk="Словник" data-pl="Słownik"></h1>
+        <a class="download" href="cards.xlsx" download>Excel ↓</a>
       </div>
-      <input
-        type="search"
-        id="search"
-        placeholder="Пошук за словом або фразою"
-      />
-      <p id="count" aria-live="polite"></p>
-      <div id="results"></div>
+      <div class="pair">
+        <input id="search" type="search" autocomplete="off" />
+        <button id="favorites" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#star" /></svg>
+          <span id="savedCount"></span>
+        </button>
+      </div>
+      <select id="section"></select>
+      <div class="pair filters">
+        <select id="topic"></select>
+        <select id="type"></select>
+      </div>
+      <div class="series">
+        <small id="count" role="status"></small>
+        <button
+          id="reset"
+          data-uk="Скинути фільтри"
+          data-pl="Wyczyść filtry"
+          hidden
+        ></button>
+      </div>
+      <a
+        class="action good"
+        href="index.html?favorites"
+        id="studyFavorites"
+        hidden
+      ></a>
+      <section class="dictionary">
+        <div class="columns headings">
+          <b lang="pl">Polski</b>
+          <div class="pair">
+            <select id="translation">
+              <option value="en" lang="en">English</option>
+              <option value="uk" lang="uk">Українська</option>
+              <option value="ru" lang="ru">Русский</option>
+            </select>
+            <button id="hideTranslation" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path class="slash" d="M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="results"></div>
+        <p
+          id="empty"
+          hidden
+          data-uk="Нічого не знайдено. Зміни запит або фільтри."
+          data-pl="Brak wyników. Zmień zapytanie lub filtry."
+        ></p>
+      </section>
+      <nav class="dock">
+        <a id="todayTab" href="index.html"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+            /></svg
+          ><span data-uk="Сьогодні" data-pl="Dzisiaj"></span
+        ></a>
+        <a id="lessonsTab" href="index.html?lessons"
+          ><svg viewBox="0 0 24 24">
+            <path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+          ><span data-uk="Уроки" data-pl="Lekcje"></span
+        ></a>
+        <a id="library" href="library.html" aria-current="page"
+          ><svg viewBox="0 0 24 24">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" /></svg
+          ><span data-uk="Словник" data-pl="Słownik"></span
+        ></a>
+      </nav>
     </main>
+    <template id="entry">
+      <article>
+        <div class="columns">
+          <strong lang="pl"></strong>
+          <div class="meaning"></div>
+        </div>
+        <div class="tools">
+          <button class="speak">
+            <svg aria-hidden="true"><use href="#speaker" /></svg>
+          </button>
+          <button class="favorite">
+            <svg aria-hidden="true"><use href="#star" /></svg>
+          </button>
+          <small></small>
+        </div>
+      </article>
+    </template>
     <script src="cards.js"></script>
     <script src="lessons.js"></script>
+    <script src="topics.js"></script>
     <script src="library.js"></script>
   </body>
 </html>

@@ -1,0 +1,111 @@
+// Both writing modes can share this checker. It never writes to the review log.
+(() => {
+  function normalize(value) {
+    return String(value ?? "")
+      .normalize("NFC")
+      .toLocaleLowerCase("pl")
+      .replace(/[\s.,;:!?…„”«»"'“()–—]+/gu, " ")
+      .trim();
+  }
+
+  // A missing mark is acceptable in one direction only. In particular, ł
+  // has no canonical Unicode decomposition and ź and ż are different letters.
+  const plain = {
+    ą: "a",
+    ć: "c",
+    ę: "e",
+    ł: "l",
+    ń: "n",
+    ó: "o",
+    ś: "s",
+    ź: "z",
+    ż: "z",
+  };
+  const withoutMarks = (text) => text.replace(/[ąćęłńóśźż]/g, (c) => plain[c]);
+  const ambiguous = new Set(["łaska", "kąt", "sąd", "pączki", "bąk"]);
+
+  function omittedMarks(input, reference) {
+    if (input.length !== reference.length) return false;
+    for (let i = 0; i < reference.length; i++) {
+      if (input[i] !== reference[i] && input[i] !== plain[reference[i]])
+        return false;
+    }
+    return true;
+  }
+
+  function hasAmbiguity(input, reference) {
+    const words = input.split(" ");
+    return reference
+      .split(" ")
+      .some((word, i) => words[i] !== word && ambiguous.has(word));
+  }
+
+  // A single typo is a reason to try again, never evidence of a match.
+  function oneEdit(a, b) {
+    if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+    if (a.length < b.length) return oneEdit(b, a);
+    let i = 0;
+    while (a[i] === b[i]) i++;
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] &&
+        a[i + 1] === b[i] &&
+        a.slice(i + 2) === b.slice(i + 2))
+    );
+  }
+
+  const opposites = [
+    ["w lewo", "w prawo"],
+    ["po lewej", "po prawej"],
+    ["lewe", "prawe"],
+    ["lewo", "prawo"],
+    ["wczoraj", "jutro"],
+    ["rano", "wieczorem"],
+  ];
+  const contains = (text, phrase) =>
+    (" " + text + " ").includes(" " + phrase + " ");
+
+  function check(text, expected, alternatives = [], rules = {}) {
+    const input = normalize(text);
+    if (!input) return "retry";
+    const references = [expected, ...alternatives]
+      .map(normalize)
+      .filter(Boolean);
+    if (references.includes(input)) return "correct";
+    for (const reference of references) {
+      if (omittedMarks(input, reference)) {
+        return hasAmbiguity(input, reference) ? "compare" : "accent";
+      }
+    }
+
+    const words = withoutMarks(input);
+    if (
+      (rules.forbidden || []).some((phrase) =>
+        contains(words, withoutMarks(normalize(phrase))),
+      )
+    ) {
+      return "retry";
+    }
+    const contradiction = references.every((reference) => {
+      const target = withoutMarks(reference);
+      if (contains(words, "nie") !== contains(target, "nie")) return true;
+      return opposites.some(
+        ([first, second]) =>
+          (contains(target, first) &&
+            !contains(target, second) &&
+            contains(words, second)) ||
+          (contains(target, second) &&
+            !contains(target, first) &&
+            contains(words, first)),
+      );
+    });
+    if (references.length && contradiction) return "retry";
+    if (references.some((reference) => oneEdit(words, withoutMarks(reference))))
+      return "retry";
+    // A plausible paraphrase requires a comparison with a human-readable model.
+    return "compare";
+  }
+
+  globalThis.Answers = { check };
+})();

@@ -45,7 +45,7 @@ function renderComposer(item) {
   );
   $("emptyBoard").hidden = !!state.selected.length;
   $("clearBoard").hidden = !state.selected.length;
-  $("clues").hidden = !state.hints;
+  $("clues").hidden = state.tiles || !state.hints;
   $("clues").textContent = hints.slice(0, state.hints).join("  ·  ");
   $("getHint").disabled = state.hints >= hints.length;
   $("getHint").textContent =
@@ -80,4 +80,35 @@ $("getHint").onclick = () => {
   attemptFor(item).assisted = true;
   composition(item).hints++;
   renderComposer(item);
+};
+
+// Derive feedback from the current selection so restored attempts behave alike.
+function tileFeedback(item, state) {
+  const task = WordBlocks[item.polish];
+  const blocks = state.words ? task.words : task.blocks;
+  return Answers.checkTiles(
+    state.selected.map((id) => blocks[id]),
+    item.polish,
+    WritingTasks[item.polish]?.alternatives,
+  );
+}
+
+function markSwap(pair) {
+  $("swapTiles").hidden = !pair;
+  Array.from($("sentence").children).forEach((button, index) => {
+    if (pair?.includes(index)) button.setAttribute("aria-invalid", "true");
+    else button.removeAttribute("aria-invalid");
+  });
+}
+
+$("swapTiles").onclick = () => {
+  const item = tasks()[practiceIndex];
+  const state = composition(item);
+  const pair = tileFeedback(item, state).swap;
+  if (!pair) return;
+  const [a, b] = pair;
+  const ids = state.selected;
+  [ids[a], ids[b]] = [ids[b], ids[a]];
+  refreshComposer(item);
+  $("verify").focus();
 };

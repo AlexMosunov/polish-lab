@@ -512,3 +512,14 @@ article p {
   font-weight: 600;
   line-height: 1.6;
 }
+
+#sentence button[aria-invalid="true"] {
+  background: #ffe4e4;
+  color: #801424;
+  text-decoration: underline wavy #c1162e 2px;
+  text-underline-offset: 4px;
+}
+#swapTiles {
+  margin-bottom: 12px;
+  min-height: 44px;
+}

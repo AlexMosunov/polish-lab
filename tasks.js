@@ -3,8 +3,8 @@
 (() => {
   const tasks = Object.create(null);
 
-  function add(topic, polish, en, uk, alternatives, forbidden = []) {
-    tasks[polish] = { en, uk, alternatives, rules: { forbidden }, topic };
+  function add(topic, polish, en, uk, alternatives, forbidden = [], requiredGroups = []) {
+    tasks[polish] = { en, uk, alternatives, rules: { forbidden, requiredGroups }, topic };
   }
 
   add(
@@ -21,6 +21,8 @@
       "Jeśli chcę przejść przez park, jak dojść z dworca do przychodni?",
     ],
     ["z przychodni na dworzec", "ominąć park"],
+    // Alternative stems for the origin, destination and route, without marks.
+    [["dworc", "dworz", "stacj"], ["przychodn", "klinik", "poliklin", "poradn"], ["park"]],
   );
 
   add(

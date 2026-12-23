@@ -90,6 +90,7 @@ function renderResult(item) {
   let status = item ? attemptFor(item).status : "";
   // Older saves could offer self-review for a scrambled tile sequence.
   if (tiles && ["compare", "reviewed"].includes(status)) status = "retry";
+  if (!tiles && status === "compare") status = checkDraft(item);
   const pair = tiles && status === "retry" ? tileFeedback(item, state).swap : null;
   markSwap(pair);
   const messages = {
@@ -155,16 +156,17 @@ $("verify").onclick = () => {
   const item = tasks()[practiceIndex];
   const state = composition(item);
   if (state?.tiles) return setResult(tileFeedback(item, state).status);
-  const extra = WritingTasks[item.polish];
-  setResult(
-    Answers.check(
-      currentAnswer(item),
-      item.polish,
-      extra?.alternatives,
-      extra?.rules,
-    ),
-  );
+  setResult(checkDraft(item));
 };
+function checkDraft(item) {
+  const extra = WritingTasks[item.polish];
+  return Answers.check(
+    currentAnswer(item),
+    item.polish,
+    extra?.alternatives,
+    extra?.rules,
+  );
+}
 $("accept").onclick = () => setResult("reviewed");
 $("reveal").onclick = () => setResult("shown");
 $("listen").onclick = () => pronounce(tasks()[practiceIndex].polish);

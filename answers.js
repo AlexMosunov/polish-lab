@@ -66,6 +66,35 @@
   const contains = (text, phrase) =>
     (" " + text + " ").includes(" " + phrase + " ");
 
+  // Similarity only unlocks manual comparison. It never awards credit.
+  function plausible(input, reference) {
+    const target = withoutMarks(reference);
+    const sourceWords = input.split(" ");
+    const targetWords = target.split(" ");
+    const ratio = (a, b) => Math.min(a, b) / Math.max(a, b);
+    const length = (s) => s.replaceAll(" ", "").length;
+    const short = targetWords.length <= 4;
+    if (ratio(length(input), length(target)) < (short ? 0.45 : 0.65) ||
+        ratio(sourceWords.length, targetWords.length) < (short ? 0.5 : 0.65))
+      return false;
+
+    // Ignore short connectors and count repeated words only once.
+    const terms = (list) => new Set(list.filter((word) => word.length >= 3));
+    const source = terms(sourceWords);
+    const expected = terms(targetWords);
+    if (!expected.size || !source.size) return false;
+    if (new Set(sourceWords).size < sourceWords.length * 0.6) return false;
+    const shared = [...expected].filter((word) => source.has(word)).length;
+    if (short && !shared) {
+      // Allow one inflected keyword in a compact paraphrase (burza / burzę).
+      return [...expected].some((word) => word.length >= 5 &&
+        [...source].some((other) => word.slice(0, 4) === other.slice(0, 4) &&
+          oneEdit(word, other)));
+    }
+    return shared >= Math.min(2, expected.size) &&
+      shared >= Math.max(source.size, expected.size) * 0.5;
+  }
+
   function check(text, expected, alternatives = [], rules = {}, tiles = false) {
     const input = normalize(text);
     if (!input) return "retry";
@@ -107,7 +136,12 @@
     // A permutation of the exact same words is an order exercise.
     const bag = (s) => s.split(" ").sort().join(" ");
     if (references.some((ref) => bag(ref) === bag(input))) return "retry";
-    // A plausible paraphrase requires a comparison with a human-readable model.
+    // A missing landmark can change the task even when lengths match.
+    const tokens = words.split(" ");
+    if (rules.requiredGroups?.some((group) =>
+      !group.some((prefix) => tokens.some((word) => word.startsWith(prefix)))))
+      return "retry";
+    if (!references.some((ref) => plausible(words, ref))) return "retry";
     return "compare";
   }
 

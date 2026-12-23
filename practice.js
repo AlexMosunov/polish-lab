@@ -31,7 +31,13 @@ function startPractice() {
   renderPractice();
   $("practice").scrollIntoView({ block: "nearest" });
 }
+let detachMic;
+function stopMic() {
+  detachMic?.();
+  detachMic = undefined;
+}
 function renderPractice() {
+  stopMic();
   const list = tasks();
   const active = practiceIndex >= 0;
   const item = list[practiceIndex];
@@ -113,6 +119,14 @@ function renderResult(item) {
   $("feedback").textContent = messages[status] || "";
   $("feedback").dataset.status = status;
   $("model").hidden = $("listen").disabled = !showModel;
+  if (showModel || $("draft").hidden) stopMic();
+  else if (!detachMic)
+    detachMic = SpeechInput.attach(
+      $("draft"),
+      $("dictate"),
+      $("speechStatus"),
+      locale,
+    );
   $("reveal").hidden = $("verify").hidden = !item || showModel;
   $("verify").disabled = !item || (tiles
     ? state.selected.length !== state.order.length

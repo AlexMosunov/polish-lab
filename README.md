@@ -13,14 +13,18 @@ Practice everyday Polish at A2–B1 level. Learn a phrase on a flashcard, listen
 | [Directions, weather and health](https://alexmosunov.github.io/polish-lab/?lesson=2026-12-15) | 67 | [26](https://alexmosunov.github.io/polish-lab/?lesson=2026-12-15&practice) |
 | **Total** | **627** | **46** |
 
-The trainer opens in Ukrainian. Select **PL** for Polish controls. Flashcards include English and Russian translations. Writing tasks ask you to translate from Russian into Polish.
+The trainer opens in Ukrainian. Select **PL** for Polish controls. Translation preferences are separate from the interface. English is the default for cards and the December lesson. Ukrainian is available for all 67 December cards and 26 December prompts. The older 20 writing prompts are in Russian. Missing translations carry a language label.
 
 ## Try a round
 
 1. **Recall.** Choose a lesson and try to remember the translation before tapping the card. Use the speaker button to hear the Polish text if your device has a Polish voice.
 2. **Review.** Mark the card as known or choose to repeat it. Three successful reviews in a row count as mastery. Review intervals grow from 1 to 3, 7, 14 and 30 days.
 3. **Write.** Keep the full lesson deck selected to move into writing practice after the last card. You can also jump straight to a writing task from the table above.
-4. **Compare.** Reveal the sample answer alongside your draft. More than one translation can work, so these tasks have no automatic score. Drafts last until you leave or reload the page.
+4. **Compare.** Check your answer or reveal an example. The local checker accepts omitted Polish marks, spacing, punctuation and known alternatives. Compare other paraphrases yourself. Ten December exercises also offer tiles and short hints. Return to an unfinished draft from Today.
+
+### Dictation
+
+Tap the dictation button on a supported browser or use the microphone on a Polish keyboard. Review and edit the text before checking. Polish Lab keeps no audio. The browser or operating system may send audio to its own recognition provider. The in-page microphone requires browser support, permission and usually HTTPS or localhost. This feature transcribes words without grading pronunciation.
 
 Every 20 ratings complete a round. For example, after 32 ratings, the daily counter shows **32** and the bar shows **12 of 20** in round two. Skipping cards and writing sentences leave the count unchanged. A new day starts at local midnight.
 

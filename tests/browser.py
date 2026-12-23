@@ -17,6 +17,40 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_microphone(self):
+        p = self.page
+        p.add_init_script("""window.SpeechRecognition = class {
+            start() { window.mic = this }
+            abort() { this.aborted = true }
+            stop() { this.onend() }
+        };""")
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        p.click('#dictate')
+        self.assertEqual(p.evaluate('mic.lang'), 'pl-PL')
+        p.evaluate("mic.onresult({results:[[{transcript:'Jak dojść'}]]})")
+        self.assertEqual(p.input_value('#draft'), 'Jak dojść')
+        self.assertTrue(p.is_disabled('#advance'))
+        p.fill('#draft', 'Jak dojść z dworca')
+        p.click('#dictate')
+        p.click('.speech-cancel')
+        p.evaluate("mic.onresult({results:[[{transcript:'spóźniony wynik'}]]})")
+        self.assertEqual(p.input_value('#draft'), 'Jak dojść z dworca')
+        p.click('#dictate')
+        p.click('#tileMode')
+        self.assertTrue(p.evaluate('mic.aborted'))
+        self.assertTrue(p.is_hidden('#dictate'))
+        p.click('#keyboardMode')
+        p.click('#dictate')
+        p.evaluate("mic.onerror({error:'not-allowed'})")
+        self.assertIn('клавіатури',p.text_content('#speechStatus'))
+        p.click('#reveal')
+        self.assertTrue(p.is_hidden('#dictate'))
+        p.evaluate('window.SpeechRecognition = window.webkitSpeechRecognition = undefined')
+        p.click('#advance')
+        self.assertTrue(p.is_hidden('#dictate'))
+        self.assertTrue(p.is_editable('#draft'))
+        self.assertIn('клавіатури',p.text_content('#speechStatus'))
+
     def test_composer(self):
         p = self.page
         p.goto(self.base + '?lessons')

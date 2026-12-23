@@ -126,3 +126,20 @@ test("tiles accept curated variants and identify a single repair without mutatin
   assert.deepEqual(Answers.checkTiles(["D", "C", "B", "A"], "A B C D"), {status: "retry"});
   assert.deepEqual(Answers.checkTiles(["A", "B", "A"], "A A B"), {status: "retry", swap: [1, 2]});
 });
+
+test("self-review needs a plausible, complete answer", () => {
+  const [target, task] = Object.entries(WritingTasks)[0];
+  const grade = text => check(text, target, task.alternatives, task.rules);
+  for (const text of [
+    "Jak przejsc z dworca do przychodnii",
+    "Jak dojść z dworca do przychodni, jeśli chcę przejść przez miasto?",
+    "Czy mogę tam dojść przez park?",
+    "park park park dworca dworca przychodni przychodni",
+    "Na ulicy wczoraj pogoda była dobra aż do wieczora.",
+  ]) assert.equal(grade(text), "retry", text);
+  assert.equal(grade("Jak mogę dotrzeć z dworca do przychodni przez park?"), "compare");
+  assert.equal(grade("Jak dojsc z dworca do przychodni przez park?"), "accent");
+  const sentence = "W niedzielę planujemy wycieczkę do lasu z przyjaciółmi.";
+  assert.equal(check("W niedzielę planujemy", sentence), "retry");
+  assert.equal(check("Na ulicy wczoraj pogoda była dobra aż do wieczora", sentence), "retry");
+});

@@ -421,7 +421,7 @@ class Browser(unittest.TestCase):
         self.assertEqual(p.get_attribute("#feedback", "data-status"), "accent")
         p.reload()
         self.assertTrue(p.is_enabled("#advance"))
-        p.fill("#draft", "Czy mogę tam dojść przez park?")
+        p.fill("#draft", "Jak mogę dotrzeć z dworca do przychodni przez park?")
         p.click("#verify")
         self.assertTrue(p.is_disabled("#advance"))
         p.click("#accept")
@@ -553,6 +553,20 @@ class Browser(unittest.TestCase):
         p.click("#todayTab")
         p.click("#continue")
         self.assertEqual(p.input_value("#draft"), "Mój szkic")
+
+    def test_incomplete_translation(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        for answer in ['Jak przejsc z dworca do przychodnii', 'Jak dojść z dworca do przychodni?']:
+            p.fill('#draft', answer)
+            p.click('#verify')
+            self.assertEqual(p.get_attribute('#feedback','data-status'), 'retry')
+            self.assertTrue(p.is_hidden('#accept'))
+            self.assertTrue(p.is_hidden('#model'))
+            self.assertTrue(p.is_disabled('#advance'))
+        p.fill('#draft', 'Jak dojsc z dworca do przychodni przez park?')
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'accent')
 
     def test_tile_feedback(self):
         p = self.page

@@ -100,7 +100,7 @@ button:disabled {
 button:not(:disabled):active,
 .action:active,
 .lessonLinks a:active {
-  transform: translateY(1px);
+  translate: 0 1px;
 }
 button,
 .action,

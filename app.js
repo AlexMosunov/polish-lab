@@ -15,7 +15,7 @@ function filteredIndices() {
   if (round) return round.indices;
   const selected = $("section").value;
   const filter = $("filter").value;
-  return order.filter((i) => {
+  const matching = order.filter((i) => {
     if (selected !== "" && cards[i].section !== sections[selected])
       return false;
     if (selectedTopic && cards[i].topic !== selectedTopic) return false;
@@ -34,6 +34,15 @@ function filteredIndices() {
       filter === type
     );
   });
+  if (!onlyFavorites) return matching;
+
+  // One review per progress key. Prefer the richer copy even after shuffling.
+  const unique = new Map();
+  for (const i of matching) {
+    const key = id(i);
+    if (!unique.has(key) || cards[i].uk) unique.set(key, i);
+  }
+  return [...unique.values()];
 }
 
 // Keep a completed round visible until the next rating.
@@ -56,8 +65,11 @@ function render() {
   renderPractice();
   renderRound();
   const indices = filteredIndices();
-  $("master").textContent = cards.filter((_, i) => rec(i).streak >= 3).length;
+  $("master").textContent = new Set(
+    cards.flatMap((_, i) => (rec(i).streak >= 3 ? [id(i)] : [])),
+  ).size;
   if (screenName === "home") homePanel();
+  renderJourney();
   if (position >= indices.length) position = 0;
   refreshProgress();
   $("position").textContent = indices.length
@@ -94,11 +106,8 @@ function showCard(offset = 0) {
   $("message").textContent = "";
   render();
 }
-function rateCard(known) {
-  const indices = filteredIndices();
-  if (!indices.length || !flipped) return;
-  const i = indices[position],
-    record = rec(i),
+function recordReview(i, known) {
+  const record = rec(i),
     streak = known ? record.streak + 1 : 0;
   state.cards[id(i)] = {
     streak,
@@ -110,6 +119,12 @@ function rateCard(known) {
   state.days[day()] = (state.days[day()] || 0) + 1;
   save();
   refreshProgress();
+}
+function rateCard(known) {
+  const indices = filteredIndices();
+  if (!indices.length || !flipped) return;
+  const i = indices[position];
+  recordReview(i, known);
   if (round) return moveRound(known);
   if (finishWords(indices)) return;
   if (filteredIndices().includes(i)) position++;
@@ -199,3 +214,5 @@ if (query.has("favorites") || Object.hasOwn(TopicLabels, query.get("topic"))) {
   showCard();
 }
 initSession();
+
+initJourney();

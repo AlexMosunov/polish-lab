@@ -1,7 +1,9 @@
 // Keep transient drafts on this device only. Never include these in progress exports.
 let ready = false;
 let round = null;
-let attemptId = crypto.randomUUID();
+const attemptIdFallback = () =>
+  Date.now().toString(36) + Math.random().toString(36).slice(2);
+let attemptId = crypto.randomUUID?.() || attemptIdFallback();
 function readSession() {
   try {
     const x = JSON.parse(preferences.read("resume", "null"));
@@ -15,6 +17,7 @@ function readSession() {
       x.order.length !== cards.length ||
       !Number.isInteger(x.position) ||
       x.position < 0 ||
+      (x.writing && !Array.isArray(x.writing)) ||
       !Number.isInteger(x.practiceIndex)
     )
       return null;
@@ -100,13 +103,27 @@ function restoreSession(x) {
   if (x.revealed && practiceIndex >= 0) $("reveal").click();
   return true;
 }
+function sessionTitle(x) {
+  if (x.round) return label("Тренування", "Trening");
+  if (x.onlyFavorites) return label("Обране", "Ulubione");
+  if (x.selectedTopic) return TopicLabels[x.selectedTopic]?.[locale] || x.title;
+  return (
+    Array.from($("section").options).find(
+      (option) => option.value === x.section,
+    )?.textContent || x.title
+  );
+}
 function homePanel() {
   Rewards.render($("collection"), locale, state.days);
   const x = readSession();
   $("continue").hidden = !x;
   if (x)
     $("continue").textContent =
-      label("Продовжити", "Kontynuuj") + " · " + x.title + " · " + x.step;
+      label("Продовжити", "Kontynuuj") +
+      " · " +
+      sessionTitle(x) +
+      " · " +
+      x.step.split(" · ").at(-1);
   const counts = Planner.queue(
     cards.map((_, i) => id(i)),
     state.cards,

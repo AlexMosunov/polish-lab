@@ -4,13 +4,10 @@ const messages = {
   base: ["Основний", "Podstawowy"],
   series: ["Серія", "Seria"],
   goal: ["Денну мету досягнуто ✓", "Cel osiągnięty ✓"],
-  tagline: [
-    "PERSONAL LANGUAGE STUDIO · A2–B1",
-    "OSOBISTE STUDIO JĘZYKOWE · A2–B1",
-  ],
+  tagline: ["ПОЛЬСЬКА ЩОДНЯ · A2–B1", "POLSKI NA CO DZIEŃ · A2–B1"],
   subtitle: [
-    `Карток — ${cards.length} · Active recall`,
-    `Liczba fiszek — ${cards.length} · Aktywne przypominanie`,
+    `Карток — ${cards.length} · Завдань — ${exercises.length}`,
+    `Fiszki — ${cards.length} · Zadania — ${exercises.length}`,
   ],
   todayLabel: ["Сьогодні", "Dzisiaj"],
   masterLabel: ["Засвоєно*", "Opanowane*"],
@@ -165,6 +162,18 @@ function renderLessonLinks() {
       tiles.textContent =
         label("Скласти речення", "Ułóż zdania") + " · " + countTiles;
       container.append(tiles);
+      if (lesson.key === "2026-12-15") {
+        const story = document.createElement("a");
+        const saved = readJourney();
+        story.href =
+          saved && saved.scene?.phase !== "complete"
+            ? "?story=resume"
+            : "?story=5";
+        story.className = "action good";
+        story.textContent =
+          label("Пригода з Піком", "Przygoda z Pikiem") + " →";
+        container.append(story);
+      }
     }
   }
 }

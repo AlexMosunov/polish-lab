@@ -3,7 +3,8 @@
 (() => {
   const tasks = Object.create(null);
   function add(blocks, hints) {
-    tasks[blocks.join(" ")] = { blocks, hints };
+    const text = blocks.join(" ");
+    tasks[text] = { blocks, words: text.split(" "), hints };
   }
 
   add(

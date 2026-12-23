@@ -131,6 +131,9 @@ $("next").onclick = () => {
 for (const k of ["mode", "filter", "section"])
   $(k).onchange = () => {
     if (k === "section") {
+      blocksOnly =
+        query.has("blocks") &&
+        $("section").value === String(sections.indexOf(requested?.section));
       selectedTopic = "";
       onlyFavorites = false;
       practiceIndex = -1;

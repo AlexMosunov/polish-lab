@@ -462,3 +462,64 @@ article p {
 #practice #prompt {
   line-height: 1.35;
 }
+.tileLink {
+  margin-top: 0;
+}
+.workbench,
+#clues {
+  background: var(--raised);
+  padding: 12px;
+  border-radius: 16px;
+  color: var(--mint);
+}
+#sentence,
+#bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#bank {
+  margin: 14px 0;
+}
+#board button {
+  font-weight: 550;
+  padding: 8px 11px;
+  min-height: 44px;
+  box-shadow: 0 2px var(--line);
+  border-radius: 11px;
+}
+#sentence button {
+  color: var(--onmint);
+  background: var(--mint);
+}
+#board #clearBoard {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+  padding: 0 2px;
+  font-size: 14px;
+}
+#composer .row button {
+  font-size: 14px;
+  padding-inline: 5px;
+}
+#composer #getHint {
+  flex: 1.55;
+  color: var(--peach);
+}
+#clues {
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+#sentence button[aria-invalid="true"] {
+  background: #ffe4e4;
+  color: #801424;
+  text-decoration: underline wavy #c1162e 2px;
+  text-underline-offset: 4px;
+}
+#swapTiles {
+  margin-bottom: 12px;
+  min-height: 44px;
+}

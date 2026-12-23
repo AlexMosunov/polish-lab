@@ -17,6 +17,43 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 
 class Browser(unittest.TestCase):
+    def test_composer(self):
+        p = self.page
+        p.goto(self.base + '?lessons')
+        p.click('.tileLink')
+        self.assertIn('1 / 10', p.inner_text('#step'))
+        self.assertTrue(p.is_hidden('#getHint'))
+        p.click('#keyboardMode')
+        p.click('#getHint')
+        self.assertEqual(p.inner_text('#clues'), 'z dworca')
+        p.click('#tileMode')
+        self.assertTrue(p.is_hidden('#clues'))
+        p.click('#bank [data-id="2"]')
+        p.click('#sentence button')
+        self.assertEqual(p.locator('#bank button').count(), 8)
+        p.click('#bank [data-id="0"]')
+        p.click('#keyboardMode')
+        p.fill('#draft', 'Jak?')
+        p.click('#tileMode')
+        p.click('#todayTab')
+        p.click('#continue')
+        self.assertEqual(p.inner_text('#sentence'), 'Jak')
+        for index in range(1,8):
+            p.click(f'#bank [data-id="{index}"]')
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'correct')
+        p.click('#advance')
+        p.reload()
+        p.click('#back')
+        self.assertEqual(p.locator('#sentence button').count(), 8)
+        p.click('#keyboardMode')
+        self.assertEqual(p.input_value('#draft'), 'Jak?')
+        for width in [320,390,430]:
+            p.set_viewport_size({'width':width,'height':844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        p.goto(self.base + '?lesson=1&practice')
+        self.assertTrue(p.is_hidden('#composer'))
+
     def test_checking(self):
         p = self.page
         p.goto(self.base + '?lesson=2026-12-15&practice')
@@ -30,7 +67,7 @@ class Browser(unittest.TestCase):
         self.assertEqual(p.get_attribute('#feedback','data-status'), 'accent')
         p.reload()
         self.assertTrue(p.is_enabled('#advance'))
-        p.fill('#draft', 'Czy mogę tam dojść przez park?')
+        p.fill('#draft', 'Jak mogę dotrzeć z dworca do przychodni przez park?')
         p.click('#verify')
         self.assertTrue(p.is_disabled('#advance'))
         p.click('#accept')
@@ -154,6 +191,40 @@ class Browser(unittest.TestCase):
         p.click('#todayTab')
         p.click('#continue')
         self.assertEqual(p.input_value('#draft'), 'Mój szkic')
+
+    def test_incomplete_translation(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice')
+        for answer in ['Jak przejsc z dworca do przychodnii', 'Jak dojść z dworca do przychodni?']:
+            p.fill('#draft', answer)
+            p.click('#verify')
+            self.assertEqual(p.get_attribute('#feedback','data-status'), 'retry')
+            self.assertTrue(p.is_hidden('#accept'))
+            self.assertTrue(p.is_hidden('#model'))
+            self.assertTrue(p.is_disabled('#advance'))
+        p.fill('#draft', 'Jak dojsc z dworca do przychodni przez park?')
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'accent')
+
+    def test_tile_feedback(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice&blocks')
+        for order in [[7,5,0,2,3,6,4,1], [0,6,2,3,4,5,1,7]]:
+            for i in order:
+                self.assertTrue(p.is_disabled('#verify'))
+                p.click(f'#bank [data-id="{i}"]')
+            p.click('#verify')
+            self.assertTrue(p.is_hidden('#accept'))
+            self.assertTrue(p.is_hidden('#model'))
+            self.assertTrue(p.is_disabled('#advance'))
+            if order[0] == 7:
+                self.assertTrue(p.is_hidden('#swapTiles'))
+                p.click('#clearBoard')
+        self.assertEqual(p.locator('#sentence [aria-invalid=true]').all_text_contents(), ['przejść','dojść'])
+        p.click('#swapTiles')
+        self.assertTrue(p.is_hidden('#swapTiles'))
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'correct')
 
     def test_links(self):
         p = self.page

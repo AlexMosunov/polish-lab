@@ -142,6 +142,34 @@
         <section id="practice" hidden>
           <small id="step" aria-live="polite"></small>
           <p id="prompt"></p>
+          <div id="composer" hidden>
+            <div class="row switches">
+              <button
+                id="keyboardMode"
+                data-uk="Вписати"
+                data-pl="Wpisz"
+              ></button>
+              <button id="tileMode" data-uk="Скласти" data-pl="Ułóż"></button>
+              <button id="getHint"></button>
+            </div>
+            <p id="clues" lang="pl" aria-live="polite"></p>
+            <div id="board">
+              <div class="workbench">
+                <small
+                  id="emptyBoard"
+                  data-uk="Натискай слова в потрібному порядку"
+                  data-pl="Wybieraj słowa we właściwej kolejności"
+                ></small>
+                <div id="sentence" lang="pl" aria-live="polite"></div>
+                <button
+                  id="clearBoard"
+                  data-uk="Очистити"
+                  data-pl="Wyczyść"
+                ></button>
+              </div>
+              <div id="bank" lang="pl"></div>
+            </div>
+          </div>
           <textarea
             id="draft"
             lang="pl"
@@ -159,6 +187,7 @@
             <button id="reveal"></button>
           </div>
           <div id="feedback" aria-live="polite"></div>
+          <button id="swapTiles" hidden data-uk="Поміняти місцями" data-pl="Zamień miejscami"></button>
           <button
             id="accept"
             data-uk="Зміст збігається"
@@ -279,6 +308,8 @@
     <script src="progress.js"></script>
     <script src="tasks.js"></script>
     <script src="answers.js"></script>
+    <script src="blocks.js"></script>
+    <script src="composer.js"></script>
     <script src="practice.js"></script>
     <script src="session.js"></script>
     <script src="resume.js"></script>

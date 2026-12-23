@@ -2,10 +2,12 @@
 let practiceIndex = -1;
 const drafts = new Map();
 const tasks = () =>
-  exercises.filter((item) =>
-    selectedTopic
-      ? item.topic === selectedTopic
-      : item.section === sections[$("section").value],
+  exercises.filter(
+    (item) =>
+      (!blocksOnly || WordBlocks[item.polish]) &&
+      (selectedTopic
+        ? item.topic === selectedTopic
+        : item.section === sections[$("section").value]),
   );
 const attempts = new Map();
 function attemptFor(item) {
@@ -72,11 +74,19 @@ function renderPractice() {
       ? label("Завершити", "Zakończ")
       : label("Далі →", "Dalej →");
   $("return").textContent = label("До карток", "Do fiszek");
+  renderComposer(item);
   renderResult(item);
 }
 
 function renderResult(item) {
-  const status = item ? attemptFor(item).status : "";
+  const state = composition(item);
+  const tiles = state?.tiles;
+  let status = item ? attemptFor(item).status : "";
+  // Older saves could offer self-review for a scrambled tile sequence.
+  if (tiles && ["compare", "reviewed"].includes(status)) status = "retry";
+  if (!tiles && status === "compare") status = checkDraft(item);
+  const pair = tiles && status === "retry" ? tileFeedback(item, state).swap : null;
+  markSwap(pair);
   const messages = {
     correct: label("Правильно ✓", "Dobrze ✓"),
     accent: label(
@@ -94,12 +104,20 @@ function renderResult(item) {
     reviewed: label("Самоперевірку завершено.", "Sprawdzono samodzielnie."),
     shown: label("Приклад перекладу", "Przykładowe tłumaczenie"),
   };
+  if (tiles) {
+    messages.retry = pair
+      ? label("Поміняй місцями два підкреслені блоки.", "Zamień miejscami dwa podkreślone bloki.")
+      : label("Перевір порядок блоків і спробуй ще раз.", "Sprawdź kolejność i spróbuj ponownie.");
+  }
   const showModel = !!status && status !== "retry";
   $("feedback").textContent = messages[status] || "";
   $("feedback").dataset.status = status;
   $("model").hidden = $("listen").disabled = !showModel;
   $("reveal").hidden = $("verify").hidden = !item || showModel;
-  $("verify").disabled = !$("draft").value.trim();
+  $("verify").disabled = !item || (tiles
+    ? state.selected.length !== state.order.length
+    : !currentAnswer(item).trim());
+  $("getHint").hidden = showModel || !!tiles;
   $("accept").hidden = status !== "compare";
   $("advance").disabled = !showModel || status === "compare";
 }
@@ -122,16 +140,19 @@ function setResult(status) {
 }
 $("verify").onclick = () => {
   const item = tasks()[practiceIndex];
-  const extra = WritingTasks[item.polish];
-  setResult(
-    Answers.check(
-      $("draft").value,
-      item.polish,
-      extra?.alternatives,
-      extra?.rules,
-    ),
-  );
+  const state = composition(item);
+  if (state?.tiles) return setResult(tileFeedback(item, state).status);
+  setResult(checkDraft(item));
 };
+function checkDraft(item) {
+  const extra = WritingTasks[item.polish];
+  return Answers.check(
+    currentAnswer(item),
+    item.polish,
+    extra?.alternatives,
+    extra?.rules,
+  );
+}
 $("accept").onclick = () => setResult("reviewed");
 $("reveal").onclick = () => setResult("shown");
 $("listen").onclick = () => pronounce(tasks()[practiceIndex].polish);

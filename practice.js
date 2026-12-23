@@ -171,6 +171,18 @@ $("accept").onclick = () => setResult("reviewed");
 $("reveal").onclick = () => setResult("shown");
 $("listen").onclick = () => pronounce(tasks()[practiceIndex].polish);
 $("advance").onclick = () => {
+  const item = tasks()[practiceIndex];
+  const attempt = attemptFor(item);
+  const independent =
+    !attempt.assisted && ["accent", "correct"].includes(attempt.status);
+  Rewards.record({
+    id: attemptId + ":" + item.polish,
+    kind: "writing",
+    day: day(),
+    independent: Number(independent),
+    assisted: Number(!independent),
+    keys: [item.polish],
+  });
   practiceIndex++;
   renderPractice();
 };

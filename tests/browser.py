@@ -141,8 +141,12 @@ class Browser(unittest.TestCase):
         p.goto(self.base + '?lessons')
         p.click('.tileLink')
         self.assertIn('1 / 10', p.inner_text('#step'))
+        self.assertTrue(p.is_hidden('#getHint'))
+        p.click('#keyboardMode')
         p.click('#getHint')
         self.assertEqual(p.inner_text('#clues'), 'z dworca')
+        p.click('#tileMode')
+        self.assertTrue(p.is_hidden('#clues'))
         p.click('#bank [data-id="2"]')
         p.click('#sentence button')
         self.assertEqual(p.locator('#bank button').count(), 8)
@@ -306,6 +310,26 @@ class Browser(unittest.TestCase):
         p.click('#todayTab')
         p.click('#continue')
         self.assertEqual(p.input_value('#draft'), 'Mój szkic')
+
+    def test_tile_feedback(self):
+        p = self.page
+        p.goto(self.base + '?lesson=2026-12-15&practice&blocks')
+        for order in [[7,5,0,2,3,6,4,1], [0,6,2,3,4,5,1,7]]:
+            for i in order:
+                self.assertTrue(p.is_disabled('#verify'))
+                p.click(f'#bank [data-id="{i}"]')
+            p.click('#verify')
+            self.assertTrue(p.is_hidden('#accept'))
+            self.assertTrue(p.is_hidden('#model'))
+            self.assertTrue(p.is_disabled('#advance'))
+            if order[0] == 7:
+                self.assertTrue(p.is_hidden('#swapTiles'))
+                p.click('#clearBoard')
+        self.assertEqual(p.locator('#sentence [aria-invalid=true]').all_text_contents(), ['przejść','dojść'])
+        p.click('#swapTiles')
+        self.assertTrue(p.is_hidden('#swapTiles'))
+        p.click('#verify')
+        self.assertEqual(p.get_attribute('#feedback','data-status'), 'correct')
 
     def test_links(self):
         p = self.page

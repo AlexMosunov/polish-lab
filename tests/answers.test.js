@@ -115,3 +115,14 @@ test("every curated key still matches the published lesson", () => {
     Object.keys(WritingTasks),
   );
 });
+
+test("tiles accept curated variants and identify a single repair without mutating input", () => {
+  const parts = ["Jak", "przejść", "z dworca", "do przychodni,", "jeśli", "chcę", "dojść", "przez park?"];
+  const expected = Object.keys(WritingTasks)[0];
+  const before = parts.slice();
+  assert.deepEqual(Answers.checkTiles(parts, expected), {status: "retry", swap: [1, 6]});
+  assert.deepEqual(parts, before);
+  assert.deepEqual(Answers.checkTiles(["Teraz", "idę"], "Idę teraz.", ["Teraz idę."]), {status: "correct"});
+  assert.deepEqual(Answers.checkTiles(["D", "C", "B", "A"], "A B C D"), {status: "retry"});
+  assert.deepEqual(Answers.checkTiles(["A", "B", "A"], "A A B"), {status: "retry", swap: [1, 2]});
+});

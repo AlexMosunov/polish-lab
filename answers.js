@@ -66,13 +66,14 @@
   const contains = (text, phrase) =>
     (" " + text + " ").includes(" " + phrase + " ");
 
-  function check(text, expected, alternatives = [], rules = {}) {
+  function check(text, expected, alternatives = [], rules = {}, tiles = false) {
     const input = normalize(text);
     if (!input) return "retry";
     const references = [expected, ...alternatives]
       .map(normalize)
       .filter(Boolean);
     if (references.includes(input)) return "correct";
+    if (tiles) return "retry";
     for (const reference of references) {
       if (omittedMarks(input, reference)) {
         return hasAmbiguity(input, reference) ? "compare" : "accent";
@@ -103,9 +104,31 @@
     if (references.length && contradiction) return "retry";
     if (references.some((reference) => oneEdit(words, withoutMarks(reference))))
       return "retry";
+    // A permutation of the exact same words is an order exercise.
+    const bag = (s) => s.split(" ").sort().join(" ");
+    if (references.some((ref) => bag(ref) === bag(input))) return "retry";
     // A plausible paraphrase requires a comparison with a human-readable model.
     return "compare";
   }
 
-  globalThis.Answers = { check };
+  // Tiles supply every word. Only a complete, authored ordering can pass.
+  function checkTiles(parts, expected, alternatives = []) {
+    const matches = (chunks) =>
+      check(chunks.join(" "), expected, alternatives, {}, true) === "correct";
+    if (matches(parts)) return { status: "correct" };
+
+    // Find a repair against any accepted variant, including repeated words.
+    const trial = parts.slice();
+    for (let i = 0; i < trial.length; i++) {
+      for (let j = i + 1; j < trial.length; j++) {
+        [trial[i], trial[j]] = [trial[j], trial[i]];
+        if (matches(trial))
+          return { status: "retry", swap: [i, j] };
+        [trial[i], trial[j]] = [trial[j], trial[i]];
+      }
+    }
+    return { status: "retry" };
+  }
+
+  globalThis.Answers = { check, checkTiles };
 })();

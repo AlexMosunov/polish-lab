@@ -85,7 +85,13 @@ function renderPractice() {
 }
 
 function renderResult(item) {
-  const status = item ? attemptFor(item).status : "";
+  const state = composition(item);
+  const tiles = state?.tiles;
+  let status = item ? attemptFor(item).status : "";
+  // Older saves could offer self-review for a scrambled tile sequence.
+  if (tiles && ["compare", "reviewed"].includes(status)) status = "retry";
+  const pair = tiles && status === "retry" ? tileFeedback(item, state).swap : null;
+  markSwap(pair);
   const messages = {
     correct: label("Правильно ✓", "Dobrze ✓"),
     accent: label(
@@ -103,6 +109,11 @@ function renderResult(item) {
     reviewed: label("Самоперевірку завершено.", "Sprawdzono samodzielnie."),
     shown: label("Приклад перекладу", "Przykładowe tłumaczenie"),
   };
+  if (tiles) {
+    messages.retry = pair
+      ? label("Поміняй місцями два підкреслені блоки.", "Zamień miejscami dwa podkreślone bloki.")
+      : label("Перевір порядок блоків і спробуй ще раз.", "Sprawdź kolejność i spróbuj ponownie.");
+  }
   const showModel = !!status && status !== "retry";
   $("feedback").textContent = messages[status] || "";
   $("feedback").dataset.status = status;
@@ -116,8 +127,10 @@ function renderResult(item) {
       locale,
     );
   $("reveal").hidden = $("verify").hidden = !item || showModel;
-  $("verify").disabled = !item || !currentAnswer(item).trim();
-  $("getHint").hidden = showModel;
+  $("verify").disabled = !item || (tiles
+    ? state.selected.length !== state.order.length
+    : !currentAnswer(item).trim());
+  $("getHint").hidden = showModel || !!tiles;
   $("accept").hidden = status !== "compare";
   $("advance").disabled = !showModel || status === "compare";
 }
@@ -140,6 +153,8 @@ function setResult(status) {
 }
 $("verify").onclick = () => {
   const item = tasks()[practiceIndex];
+  const state = composition(item);
+  if (state?.tiles) return setResult(tileFeedback(item, state).status);
   const extra = WritingTasks[item.polish];
   setResult(
     Answers.check(
